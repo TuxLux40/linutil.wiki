@@ -55,7 +55,7 @@ Case is the awesome [GeeekPi Argon One V2](https://amzn.eu/d/1akkjzY) with [M.2 
 
 # Proxmox Server
 
-Currently in planning. As mentioned earlier, I've bought a big chieftec tower with many slots and bays. The main idea behind a big tower-server was to be able to put all my old HDDs I have laying around to use. I will set it up as a media ripping station to finally populate my jellyfin library. Maybe I'll install a windows server instance too. What I also wanted to do is setting up a hardware firewall with wazuh or something similar. Though I am not sure if a small Lenovo ThinClient isn't better for that because of power consumption. To be honest, I'm not quite sure yet what I want to do with this server.
+I use a Lenovo [ThinkCentre 630e](https://www.lenovo.com/de/de/p/desktops/thinkcentre/m-series-tiny/thinkcentre-m630e/11tc1mt630e?orgRef=https%253A%252F%252Fwww.bing.com%252F&msockid=04e8eef8022663823fc0f81b03e16286) as a proxmox server for the more demanding services which cost too much performance on the NAS.
 
 ## Components
 
