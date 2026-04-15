@@ -2,23 +2,6 @@ This is a reference hub and showcase for how I run, secure, and document my home
 
 ## Hardware Stack
 
-### Ugreen DXP2800 NAS
-
-I previously used Synology devices (DS218j and DS224+), but recently moved my main workload to the Ugreen DXP2800. Main reasons were better hardware value for the price and more flexibility for splitting workloads across HDD and NVMe storage.
-
-Configured Memory & Storage:
-
-- 8GB DDR5 RAM
-- 1x 4TB HDD
-- 1x 2TB HDD
-- 1x 2TB NVMe SSD
-
-Current role:
-
-- Main NAS and service host for always-on workloads
-- Storage backend for documents, photos, and media
-- Docker/LXC-adjacent services with backup integration into the wider homelab stack
-
 ### Gaming PC
 
 ![Alt-Text](images/pc.jpg)
@@ -79,6 +62,24 @@ Current role:
 - Runs LXC and containerized workloads depending on use case
 - Serves as part of the core homelab compute layer
 
+### Ugreen DXP2800 NAS
+
+I previously used Synology devices (DS218j and DS224+), but recently moved my main workload to the Ugreen DXP2800. Main reasons were better hardware value for the price and more flexibility for splitting workloads across HDD and NVMe storage.
+
+Configured Memory & Storage:
+
+- 8GB DDR5 RAM
+- 1x 4TB HDD
+- 1x 2TB HDD
+- 1x 2TB NVMe SSD
+
+Current role:
+
+- Main NAS and service host for always-on workloads
+- Storage backend for documents, photos, and media
+- Docker/LXC-adjacent services with backup integration into the wider homelab stack
+
+
 # Laptop
 
 Lenovo Thinkpad T570. Coming soon.
@@ -128,7 +129,7 @@ This is a list of services I host at the moment:
 | ✅ | **NetBoot.xyz** | 📦 | Network boot environment for PXE booting | PVE2 | 🔒 |
 | ✅ | **NetBox** | 📦 | Network documentation and IPAM | PVE2 | 🔒 |
 | ✅ | **OpenObserve** | 📦 | Observability and log aggregation platform | PVE2 | 🔒 |
-| ✅ | **Open WebUI** | 📦 | AI chat interface with local and remote LLMs.<br />See [Issue #2](https://github.com/TuxLux40/TL40-Dots/issues/2) for initial setup notes. | PVE2 | 🌐 |
+| ✅ | **Open WebUI** | 📦 | AI chat interface with local and remote LLMs. | PVE2 | 🌐 |
 | ✅ | **Podman** | 📦 | Podman container host for rootless containers | PVE1 | 🔒 |
 | ✅ | **Portainer** | 🐳 | Docker management UI.<br />I have a free business license with GitHub SSO support. | NAS | 🌐 |
 | ✅ | **PostgreSQL** | 📦 | Relational database server | PVE1 | 🔒 |
