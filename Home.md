@@ -106,40 +106,68 @@ Fritzbox 7590 AX from my ISP. Will upgrade to one with OpenWRT support once I ca
 
 This is a list of services I host at the moment:
 
-| Status | Service                                                  | Type | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Host   | Exposure |
-| ------ | -------------------------------------------------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | -------- |
-| ✅     | **[CalibreWeb](https://lib.olips.cloud/login?next=%2F)** | 🐳   | E-book library.<br />Uses the calibre library on the NAS as backend, so I can maintain it via the desktop app but also have a nice web interface to share with others.                                                                                                                                                                                                                                                                                                                                                                                                        | NAS/PC | 🌐       |
-| ✅     | **DigiKam**                                              | 📦   | Photo management application running on desktop PC.<br />Photos are stored on the NAS. I use the MariaDB on the NAS for more persistent and portable storage.                                                                                                                                                                                                                                                                                                                                                                                                                 | PC/NAS | 🔒       |
-| ✅     | **Gitea**                                                | 📦   | Lightweight Git service for self-hosted repositories.<br />I like to mirror repos there that run the risk of being censored, like VPN and encryption protocols.                                                                                                                                                                                                                                                                                                                                                                                                               | NAS    | 🌐       |
-| ❌     | **[Glance](https://dash.olips.cloud)**                   | 🐳   | Personal dashboard.<br />Has currently a broken yaml config, so offline for now.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | NAS    | 🌐       |
-| ✅     | **Gramps**                                               | 🐳   | Genealogy software.<br />Didn't want to be too reliant on MyHeritage, but also wanted the ability to access the family tree from anywhere.<br />Since the desktop app has an extension for websync, I can use both.                                                                                                                                                                                                                                                                                                                                                           | NAS    | 🔒       |
-| ❌     | **Home Assistant Core**                                  | 📦   | Home automation and IoT control platform. Don't have the hardware or the need to make use of it at the moment, but will in the future.<br />I'm especially interested in sensor readings, power consumption metrics and security cam feeds.                                                                                                                                                                                                                                                                                                                                   | NAS    | 🔒       |
-| ✅     | **Jellyfin**                                             | 📦   | Free media system for streaming music, movies, and TV shows.<br />Currently rather empty library, at least in regards to actual movies and shows.<br />As soon as I have a big SSD and my Proxmox ripping station up and running, I will rip my whole bluray collection though.<br />I also have a plugin for ebooks installed. So I have all kinds of media in one app, which is very cool.                                                                                                                                                                                  | NAS    | 🌐       |
-| ✅     | **MariaDB 10**                                           | 📦   | Open-source relational database server                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | NAS    | 🔒       |
-| ❌     | **OpenObserve**                                          | 🐳   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | NAS    | 🔒       |
-| ✅     | **OpenWebUI/Ollama**                                     | 🐳   | AI chat interface with local and remote LLMs.<br />Very nice to finally have central gateway/interface to use all my LLM providers with.<br />Had a problem getting answers from the models in the beginning, but that's resolved now. See [Issue #2](https://github.com/TuxLux40/TL40-Dots/issues/2).                                                                                                                                                                                                                                                                        | NAS    | 🌐       |
-| ✅     | **Portainer**                                            | 🐳   | Docker management UI.<br />I have a free business license, which means I can use GitHub as SSO. Haven't gotten it to work yet though.                                                                                                                                                                                                                                                                                                                                                                                                                                         | NAS    | 🌐       |
-| ✅     | **portainer-agent**                                      | 🐳   | Portainer agent for remote host management. Connected to portainer instance on the NAS.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Raspi  | 🔒       |
-| ✅     | **[Readeck](https://readeck.org/en/)**                   | 🐳   | Web content clipper.<br />Just found this recently. Very useful app to save webpages. It even converts them to epubs! And it has an Android app, which I always appreciate.                                                                                                                                                                                                                                                                                                                                                                                                   | NAS    | 🌐       |
-| ✅     | **[snowflake-proxy](https://snowflake.torproject.org/)** | 🐳   | Donates bandwidth and helps Tor users circumvent censorship.<br />Highly recommend to install the browser extension wherever possible.                                                                                                                                                                                                                                                                                                                                                                                                                                        | Raspi  | n.A.     |
-| ✅     | **SSO Server**                                           | 📦   | Single Sign-On server for unified authentication                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | NAS    | 🌐       |
-| ✅     | **Synology Directory Server**                            | 📦   | LDAP/Active Directory service for centralized user management.<br />Rather overkill for me as a single person, but I was hoping to connect it to different services I host so I don't have to create credentials for every new service.<br />But it's much easier and faster to do the latter, so I am not really using it at the moment.                                                                                                                                                                                                                                     | NAS    | 🌐       |
-| ✅     | **Synology Drive**                                       | 📦   | Cloud storage and synchronization service.<br />Love it. Use it for all my documents and as a central sync hub, e.g. for the download folders of different devices.                                                                                                                                                                                                                                                                                                                                                                                                           | NAS    | 🌐       |
-| ✅     | **Synology Photos**                                      | 📦   | Photo management and sharing application.<br />Features are meh, but at least it's private.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | NAS    | 🌐       |
-| ❌     | **Vaultwarden**                                          | 🐳   | Password manager - currently unused.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | NAS    | 🌐       |
-| ✅     | **WebDAV Calendar & Contacts**                           | 📦   | CalDAV/CardDAV service for calendar and contact synchronization.<br />The webapps themselves are decent, but somehow I always have problems with syncing. Be it missing contacts, unreachable server, pixelated contact photos or mangled formats.<br />I will probably replace it with NextCloud or Baikal at some point.<br />For contacts at least I would also like to use Protonmail, if their app would integrate into Androids contact storage.<br />For calendar though I'm reliant on CalDAV due to the integration into widgets and launchers on Linux and Android. | NAS    | 🌐       |
+| Status | Service | Type | Description | Host | Exposure |
+| ------ | ------- | ---- | ----------- | ---- | -------- |
+| ✅ | **Authentik** | 📦 | SSO and identity provider (DEV) | PVE2 | 🔒 |
+| ✅ | **Baikal** | 📦 | CalDAV/CardDAV server for calendar and contact synchronization.<br />Replaces the old Synology WebDAV Calendar & Contacts setup. | PVE1 | 🌐 |
+| ✅ | **DigiKam** | 💻 | Photo management application running on desktop PC.<br />Photos are stored on the NAS. I use the MariaDB on PVE1 for more persistent and portable storage. | PC/NAS | 🔒 |
+| ✅ | **Domain Monitor** | 📦 | Domain and SSL certificate monitoring | PVE1 | 🔒 |
+| ✅ | **Gitea** | 📦 | Lightweight Git service for self-hosted repositories.<br />I like to mirror repos there that run the risk of being censored, like VPN and encryption protocols. | PVE1 | 🌐 |
+| ✅ | **Gitea Mirror** | 📦 | Automated GitHub-to-Gitea repository mirroring | PVE2 | 🔒 |
+| ✅ | **Homarr** | 📦 | Personal homelab dashboard | PVE1 | 🔒 |
+| ✅ | **Homelable** | 📦 | Homelab management/dev environment (DEV) | PVE1 | 🔒 |
+| ✅ | **IT-Tools** | 🐳 | Collection of developer utilities | NAS | 🔒 |
+| ✅ | **Jellyfin** | 🐳 | Free media system for streaming music, movies, and TV shows.<br />I also have a plugin for ebooks installed, so I have all kinds of media in one app. | NAS | 🌐 |
+| ✅ | **Karakeep** | 📦 | Bookmark and link manager | PVE2 | 🔒 |
+| ✅ | **Kiwix** | 🐳 | Offline wiki/content reader | NAS | 🔒 |
+| ✅ | **Koillection** | 📦 | Collection management tool | PVE1 | 🔒 |
+| ✅ | **LLDAP** | 📦 | Lightweight LDAP server for centralized user management | PVE1 | 🔒 |
+| ✅ | **MariaDB** | 📦 | Relational database server | PVE1 | 🔒 |
+| ✅ | **MongoDB** | 📦 | Document database | PVE1 | 🔒 |
+| ✅ | **n8n** | 📦 | Workflow automation platform | PVE2 | 🔒 |
+| ✅ | **NetBoot.xyz** | 📦 | Network boot environment for PXE booting | PVE2 | 🔒 |
+| ✅ | **NetBox** | 📦 | Network documentation and IPAM | PVE2 | 🔒 |
+| ✅ | **OpenObserve** | 📦 | Observability and log aggregation platform | PVE2 | 🔒 |
+| ✅ | **Open WebUI** | 📦 | AI chat interface with local and remote LLMs.<br />See [Issue #2](https://github.com/TuxLux40/TL40-Dots/issues/2) for initial setup notes. | PVE2 | 🌐 |
+| ✅ | **Podman** | 📦 | Podman container host for rootless containers | PVE1 | 🔒 |
+| ✅ | **Portainer** | 🐳 | Docker management UI.<br />I have a free business license with GitHub SSO support. | NAS | 🌐 |
+| ✅ | **PostgreSQL** | 📦 | Relational database server | PVE1 | 🔒 |
+| ✅ | **PVE Scripts Local** | 📦 | Community-scripts local development/testing environment | PVE2 | 🔒 |
+| ✅ | **Reactive Resume** | 📦 | Open-source resume builder | PVE1 | 🔒 |
+| ✅ | **Redis** | 📦 | In-memory data store and cache | PVE1 | 🔒 |
+| ✅ | **RustDesk Server** | 📦 | Self-hosted remote desktop relay server | PVE2 | 🔒 |
+| ✅ | **SnowShare** | 📦 | File sharing service | PVE1 | 🔒 |
+| ✅ | **SparkyFitness** | 📦 | Self-hosted fitness tracker | PVE2 | 🔒 |
+| ✅ | **Speedtest Tracker** | 📦 | Automated internet speed monitoring | PVE1 | 🔒 |
+| ✅ | **[Tor Snowflake](https://snowflake.torproject.org/)** | 📦 | Donates bandwidth to help Tor users bypass censorship.<br />Highly recommend to install the browser extension wherever possible. | PVE1 | n.A. |
+| ✅ | **UpSnap** | 📦 | Wake-on-LAN dashboard (DEV) | PVE2 | 🔒 |
+| ✅ | **Vaultwarden** | 📦 | Bitwarden-compatible password manager | PVE1 | 🌐 |
+| ✅ | **Web-Check** | 📦 | Website security and analysis tool | PVE2 | 🔒 |
+| ✅ | **Zoraxy** | 📦 | Reverse proxy with automatic SSL | PVE2 | 🌐 |
+| ❌ | **FreshRSS** | 📦 | RSS feed reader/aggregator | PVE1 | — |
+| ❌ | **KitchenOwl** | 📦 | Grocery and recipe manager | PVE1 | — |
+| ❌ | **Nametag** | 📦 | — | PVE2 | — |
+| ❌ | **Protonmail Bridge** | 📦 | Protonmail IMAP/SMTP bridge | PVE1 | — |
+| ❌ | **[Readeck](https://readeck.org/en/)** | 📦 | Web content clipper and article saver | PVE1 | — |
+| ❌ | **Stirling PDF** | 📦 | PDF manipulation tools | PVE1 | — |
+| ❌ | **Teleport** | 📦 | Infrastructure access platform | PVE2 | — |
+| ❌ | **TubeArchivist** | 📦 | YouTube video archive and manager | PVE2 | — |
+| ❌ | **Wazuh** | 📦 | Security monitoring and SIEM | PVE2 | — |
 
 ### Legend
 
-| Symbol | Meaning                      |
-| ------ | ---------------------------- |
-| ✅     | Currently in use and running |
-| ❌     | Not in use                   |
-| 🐳     | Docker container             |
-| 📦     | Local package/service        |
-| 💻     | Desktop application          |
-| NAS    | Network Attached Storage     |
-| PC     | Desktop PC                   |
-| Raspi  | Raspberry Pi                 |
-| 🌐     | Publicly accessible          |
-| 🔒     | Private/locally accessible   |
+| Symbol | Meaning                            |
+| ------ | ---------------------------------- |
+| ✅     | Currently in use and running       |
+| ❌     | Stopped / not in use               |
+| 🐳     | Docker container                   |
+| 📦     | LXC container / system package     |
+| 💻     | Desktop application                |
+| NAS    | Ugreen DXP2800 NAS                |
+| PC     | Desktop/Gaming PC                  |
+| PVE1   | Proxmox Node 1 (ThinkCentre M630e)|
+| PVE2   | Proxmox Node 2 (ThinkCentre M715q)|
+| Raspi  | Raspberry Pi 4                     |
+| 🌐     | Publicly accessible                |
+| 🔒     | Private/locally accessible         |
+| n.A.   | Not applicable                     |
