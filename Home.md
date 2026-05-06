@@ -84,8 +84,6 @@ Current role:
 
 Lenovo ThinkPad T570 — Intel i7-7600U, 16 GB RAM, 512 GB NVMe, running CachyOS (BORE+LTO kernel) with LUKS2 full-disk encryption and AppArmor.
 
-See the [CachyOS ThinkPad T570 performance and hardening guide](Troubleshooting_guides/CachyOS-ThinkPad-T570-Performance-Hardening.md) for a full writeup of everything that was tuned: boot partition management, dm-crypt workqueue bypass, CPU governor persistence, Thunderbolt PCIe crash fix, kernel audit flood elimination, and AppArmor profile reduction from 2070 → 687 profiles with 71 in enforce mode.
-
 # Smartphone
 
 Pixel 8 with GrapheneOS.
