@@ -15,18 +15,33 @@ Anything not in your theme falls back to Breeze automatically.
 
 ## Finding the Icon Name for Any App
 
-The icon name is in the app's `.desktop` file under `Icon=`.
+The icon name is in the app's `.desktop` file under `Icon=`. The tricky part is finding which `.desktop` file belongs to the app.
+
+### Step 1 — Find the .desktop file
 
 ```bash
-# By desktop file name (most common):
+# If the app is running, click the window after running one of these:
+qdbus6 org.kde.KWin /KWin org.kde.KWin.queryWindowInfo   # Wayland
+xprop WM_CLASS                                             # X11/XWayland
+
+# Search by display name (works when you don't know the file name):
+grep -rl "^Name=App Name" /usr/share/applications/
+grep -rl "^Name=Firefox" /usr/share/applications/
+
+# Browse all installed apps:
+ls /usr/share/applications/
+
+# Flatpaks have their own locations:
+ls ~/.local/share/applications/
+ls /var/lib/flatpak/exports/share/applications/
+```
+
+The `.desktop` filename is usually obvious (`org.kde.dolphin.desktop`, `firefox.desktop`), but the name search is the safe fallback.
+
+### Step 2 — Get the icon name
+
+```bash
 grep ^Icon /usr/share/applications/appname.desktop
-
-# Search by app display name:
-grep -r "^Name=\|^Icon=" /usr/share/applications/ | grep -A1 "Name=Firefox"
-
-# Flatpaks:
-grep ^Icon ~/.local/share/applications/*.desktop
-grep ^Icon /var/lib/flatpak/exports/share/applications/*.desktop
 
 # All KDE apps at once:
 grep ^Icon /usr/share/applications/org.kde.*.desktop | sort
