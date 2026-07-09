@@ -96,6 +96,62 @@ Pixel Tablet with GrapheneOS. Tried to use it as a laptop replacement. Not reall
 
 Fritzbox 7590 AX from my ISP. Will upgrade to one with OpenWRT support once I can afford it.
 
+## Network Topology
+
+Everything sits behind the Fritzbox on `192.168.178.0/24`, with Zoraxy as the single reverse-proxy/TLS entry point for anything I expose. The two Proxmox nodes carry almost everything in the [hosted services](#hosted-services) table below — PVE1 (ThinkCentre M630e) leans toward data/infra (databases, LDAP, Podman), PVE2 (ThinkCentre M715q) toward user-facing apps (Open WebUI, automation, dashboards) — with the NAS picking up media and always-on storage-adjacent services. The Raspberry Pi sits a bit outside that, running its own Tor Snowflake proxy and WiFi pentest lab. Anything remote — gaming PC, laptop, phone, tablet — reaches back in over Tailscale instead of poking holes in the router.
+
+Mapped with [Scanopy](https://scanopy.net), a self-hosted network-discovery daemon I run here — it keeps this diagram honest against what's actually live instead of my memory of what I set up months ago.
+
+```mermaid
+flowchart TB
+    WAN(["Internet"])
+    FRITZ["FRITZ!Box 7590 AX<br/>192.168.178.0/24"]
+    ZORAXY["Zoraxy reverse proxy"]
+
+    subgraph TS["Tailscale (remote access)"]
+        GAMINGPC["Gaming PC<br/>Ryzen 5 5600G / RX 7600"]
+        LAPTOP["ThinkPad T570<br/>CachyOS"]
+        PHONE["Pixel 8<br/>GrapheneOS"]
+        TABLET["Pixel Tablet<br/>GrapheneOS"]
+    end
+
+    subgraph PVE1G["PVE1 - ThinkCentre M630e"]
+        PVE1APPS["Gitea, LLDAP, PostgreSQL,<br/>MariaDB, MongoDB, Redis,<br/>Podman, Baikal, Vaultwarden<br/>+10 more"]
+    end
+
+    subgraph PVE2G["PVE2 - ThinkCentre M715q"]
+        PVE2APPS["Open WebUI, Zoraxy, n8n,<br/>NetBox, Authentik, Karakeep,<br/>PVE Scripts Local<br/>+8 more"]
+    end
+
+    subgraph NASG["NAS - Ugreen DXP2800"]
+        NASAPPS["Jellyfin, Portainer,<br/>Kiwix, IT-Tools"]
+    end
+
+    subgraph RASPI["Raspberry Pi 4 - BlackArch"]
+        SNOWFLAKE["Tor Snowflake proxy<br/>WiFi monitor-mode lab"]
+    end
+
+    WAN --> FRITZ --> ZORAXY
+    GAMINGPC -. "Tailscale" .-> ZORAXY
+    LAPTOP -. "Tailscale" .-> ZORAXY
+    PHONE -. "Tailscale" .-> ZORAXY
+    TABLET -. "Tailscale" .-> ZORAXY
+    ZORAXY --> PVE1G
+    ZORAXY --> PVE2G
+    ZORAXY --> NASG
+    FRITZ --- RASPI
+
+    classDef wan fill:#868E96,color:#fff,stroke:#495057
+    classDef proxy fill:#F76707,color:#fff,stroke:#D9480F
+    classDef node fill:#0CA678,color:#fff,stroke:#087F5B
+    classDef remote fill:#E64980,color:#fff,stroke:#A61E4D
+
+    class WAN,FRITZ wan
+    class ZORAXY proxy
+    class PVE1APPS,PVE2APPS,NASAPPS,SNOWFLAKE node
+    class GAMINGPC,LAPTOP,PHONE,TABLET remote
+```
+
 # Misc. stuff & gadgets
 
 - [2in1 LightBar](https://www.amazon.de/dp/B0B9HKRYWX) from 4smarts - Webcam and monitor lamp combined
@@ -172,3 +228,103 @@ This is a list of services I host at the moment:
 | 🌐     | Publicly accessible                |
 | 🔒     | Private/locally accessible         |
 | n.A.   | Not applicable                     |
+
+# AI Stack
+
+The AI stack lives entirely on one LXC on PVE2 (hostname `ai-hub` — still shows up as `openwebui` in some of my older notes, need to fix that). Open WebUI is the front door; behind it sits Hermes, a small Python agent gateway I built to proxy chat requests to Grok and run scheduled jobs (it checks my job-application inbox every morning and updates a Notion tracker, for example). Anything the agent needs beyond raw chat — web search, code search, database access, container management, network discovery — comes through one of five separate MCP tool servers/gateways running alongside it. Long-term memory across sessions is handled by Honcho, which I originally set up self-hosted but have since moved to their managed cloud offering.
+
+Diagram below is generated from the actual live service/port state on the box, not from what I remember configuring, so it should stay accurate as long as I keep re-deriving it instead of hand-editing.
+
+```mermaid
+flowchart TB
+    User(["User / Browser"])
+
+    subgraph FRONTEND["Frontend"]
+        OWU["OpenWebUI :8080"]
+    end
+
+    subgraph AGENT["Agent layer"]
+        HERMES["Hermes gateway/proxy<br/>:8643 :8644 :8645 proxy :9119 dashboard<br/>not systemd-managed"]
+        CRON["Hermes cron plugin<br/>~/.hermes/cron/jobs.json"]
+    end
+
+    subgraph MCPTOOLS["MCP tool layer"]
+        MCPO["ai-hub-mcpo :8000"]
+        JUNGLE["mcpjungle :8081<br/>sqlite-backed"]
+        DBHUB["dbhub :8083 podman"]
+        HOMEBOX["homebox-mcp podman"]
+        PROXMCP["proxmox-mcp podman<br/>127.0.0.1:8001 to 8000"]
+    end
+
+    subgraph MCPSTDIO["mcpo-proxied stdio servers"]
+        SEQ["sequential-thinking"]
+        FIRECRAWL["firecrawl"]
+        NOTIONMCP["notion"]
+        TAVILY["tavily"]
+        PORTAINERMCP["portainer"]
+        SCANOPYMCP["scanopy"]
+    end
+
+    subgraph DATA["Data and infra"]
+        REDIS["redis :6379<br/>OWU cache/RAG"]
+        TTS["piper-tts :5050"]
+        CODESRV["code-server :8680"]
+        PORTAGENT["portainer-agent :9001"]
+    end
+
+    subgraph EXTERNAL["External / cloud deps"]
+        HONCHO["Honcho managed cloud<br/>api.honcho.dev"]
+        XAI["xAI / Grok"]
+        OLLAMAREMOTE["Ollama<br/>192.168.178.2:11434"]
+        NOTIONAPI["Notion API"]
+        TAVILYAPI["Tavily API"]
+        FIRECRAWLAPI["Firecrawl API"]
+        SIGNAL["Signal"]
+        PROTONMAIL["ProtonMail via MCPJungle"]
+        PROXMOXAPI["Proxmox API"]
+    end
+
+    User --> OWU
+    OWU -- "LLM calls" --> HERMES
+    OWU -- "memory filter" --> HONCHO
+    OWU --> REDIS
+    OWU --> OLLAMAREMOTE
+    OWU --> TTS
+    OWU -- "tool calls" --> MCPO
+
+    HERMES --> XAI
+    HERMES --> CRON
+    HERMES -. "own stdio MCP clients" .-> TAVILYAPI
+    HERMES -.-> NOTIONAPI
+    CRON --> JUNGLE
+    JUNGLE --> PROTONMAIL
+    JUNGLE --> NOTIONAPI
+    CRON -. "delivery" .-> SIGNAL
+
+    MCPO --> SEQ
+    MCPO --> FIRECRAWL
+    MCPO --> NOTIONMCP
+    MCPO --> TAVILY
+    MCPO --> PORTAINERMCP
+    MCPO --> SCANOPYMCP
+
+    FIRECRAWL --> FIRECRAWLAPI
+    TAVILY --> TAVILYAPI
+    NOTIONMCP --> NOTIONAPI
+    PORTAINERMCP --> PORTAGENT
+    SCANOPYMCP -.-> DATA
+
+    PROXMCP -. "Proxmox API" .-> PROXMOXAPI
+
+    classDef frontend fill:#4C6EF5,color:#fff,stroke:#364FC7
+    classDef agent fill:#F76707,color:#fff,stroke:#D9480F
+    classDef mcp fill:#0CA678,color:#fff,stroke:#087F5B
+    classDef data fill:#7048E8,color:#fff,stroke:#5F3DC4
+    classDef ext fill:#868E96,color:#fff,stroke:#495057
+
+    class OWU frontend
+    class HERMES,CRON agent
+    class MCPO,JUNGLE,DBHUB,HOMEBOX,PROXMCP,SEQ,FIRECRAWL,NOTIONMCP,TAVILY,PORTAINERMCP,SCANOPYMCP mcp
+    class REDIS,TTS,CODESRV,PORTAGENT data
+    class HONCHO,XAI,OLLAMAREMOTE,NOTIONAPI,TAVILYAPI,FIRECRAWLAPI,SIGNAL,PROTONMAIL,PROXMOXAPI ext
+```
