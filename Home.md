@@ -130,7 +130,7 @@ flowchart TB
     end
 
     subgraph RASPI["Raspberry Pi 4 · BlackArch"]
-        SNOWFLAKE["Tor Snowflake proxy<br/>WiFi monitor-mode lab"]
+        SNOWFLAKE["Tor Snowflake proxy<br/>Folding "]
     end
 
     WAN --> FRITZ --> ZORAXY
@@ -168,64 +168,61 @@ flowchart TB
 
 This is a list of services I host at the moment:
 
-| Status | Service                                                | Type | Description                                                                                                                                                     | Host       | Exposure |
-| ------ | ------------------------------------------------------ | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | -------- |
-| ✅     | **APT-Cacher NG**                                      | 📦   | Caching proxy for APT package downloads                                                                                                                         | PVE1       | 🔒       |
-| ❌     | **Atom**                                               | 📦   | Miscellaneous utility LXC (currently stopped)                                                                                                                   | PVE1       | —        |
-| ✅     | **Auth**                                               | 📦   | Authentication/SSO support helper                                                                                                                               | PVE2       | 🔒       |
-| ✅     | **Autocaliweb**                                        | 📦   | Calibre-Web fork for self-hosted ebook library management                                                                                                       | PVE2       | 🔒       |
-| ✅     | **Baikal**                                             | 📦   | CalDAV/CardDAV server for calendar and contact synchronization.<br />Replaces the old Synology WebDAV Calendar & Contacts setup.                                | PVE2       | 🌐       |
-| ✅     | **BentoPDF**                                           | 📦   | Browser-based PDF toolkit                                                                                                                                       | PVE2       | 🔒       |
-| ❌     | **Bon Importer**                                       | 📦   | Receipt (Bon) importer, own project (currently stopped)                                                                                                                          | PVE2       | —        |
-| ✅     | **ByteStash**                                          | 📦   | Self-hosted code snippet manager                                                                                                                                | PVE1       | 🔒       |
-| ✅     | **ConvertX**                                            | 📦   | Self-hosted file format conversion tool                                                                                                                         | PVE2       | 🔒       |
-| ✅     | **Databasus**                                          | 🐳   | Database management/backup helper                                                                                                                               | NAS        | 🔒       |
-| ✅     | **DigiKam**                                            | 💻   | Photo management application running on desktop PC.<br />Photos are stored on the NAS. I use the MariaDB on PVE2 for more persistent and portable storage.      | PC/NAS     | 🔒       |
-| ✅     | **Domain Monitor**                                     | 📦   | Domain and SSL certificate monitoring                                                                                                                           | PVE1       | 🔒       |
-| ✅     | **DrawDB**                                             | 📦   | Database schema diagram designer                                                                                                                                | PVE1       | 🔒       |
-| ✅     | **Drawio**                                             | 🐳   | Diagramming and flowchart tool                                                                                                                                  | NAS        | 🔒       |
-| ✅     | **Excalidraw**                                         | 📦   | Collaborative whiteboard/sketching tool                                                                                                                         | PVE1       | 🔒       |
-| ✅     | **FMD Server**                                         | 📦   | Find My Device server for self-hosted device tracking                                                                                                           | PVE1       | 🔒       |
-| ✅     | **Gitea**                                              | 📦   | Lightweight Git service for self-hosted repositories.<br />I like to mirror repos there that run the risk of being censored, like VPN and encryption protocols. | PVE2       | 🌐       |
-| ❌     | **Gramps Web**                                         | 📦   | Genealogy record web app (currently stopped)                                                                                                                    | PVE2       | —        |
-| ✅     | **Homarr**                                             | 📦   | Personal homelab dashboard                                                                                                                                      | PVE2       | 🔒       |
-| ✅     | **Home Assistant**                                     | 🐳   | Home automation platform                                                                                                                                        | NAS        | 🔒       |
-| ✅     | **Homebox**                                            | 📦   | Self-hosted home inventory and asset tracker                                                                                                                    | PVE1       | 🔒       |
-| ✅     | **IT-Tools**                                           | 🐳   | Collection of developer utilities                                                                                                                               | NAS        | 🔒       |
-| ✅     | **iVentoy**                                            | 📦   | Network PXE boot deployment tool                                                                                                                                | PVE1       | 🔒       |
-| ✅     | **Jellyfin**                                           | 🐳   | Free media system for streaming music, movies, and TV shows.<br />I also have a plugin for ebooks installed, so I have all kinds of media in one app.           | NAS        | 🌐       |
-| ✅     | **Karakeep**                                           | 📦   | Bookmark and link manager                                                                                                                                       | PVE2       | 🔒       |
-| ✅     | **Keycloak**                                           | 📦   | SSO and identity provider, replaces Authentik                                                                                                                   | PVE2       | 🔒       |
-| ✅     | **Kiwix**                                              | 🐳   | Offline wiki/content reader                                                                                                                                     | NAS        | 🔒       |
-| ❌     | **Koillection**                                        | 📦   | Collection management tool (currently stopped)                                                                                                                  | PVE1       | —        |
-| ✅     | **LinkStack**                                          | 📦   | Personal link-in-bio hub                                                                                                                                        | PVE2       | 🔒       |
-| ✅     | **LLDAP**                                              | 📦   | Lightweight LDAP server for centralized user management                                                                                                         | PVE2       | 🔒       |
-| ✅     | **LM Studio**                                          | 💻   | Local LLM inference, OpenAI-compatible API server. Headless systemd service on the gaming PC (shared model/config storage across both PC OS installs), plus a small always-on model on ai-hub via the official llmster daemon. | PC + ai-hub | 🔒       |
-| ✅     | **MariaDB**                                            | 📦   | Relational database server                                                                                                                                      | PVE2       | 🔒       |
-| ✅     | **Mini QR**                                            | 📦   | QR code generator                                                                                                                                               | PVE1       | 🔒       |
-| ✅     | **MongoDB**                                            | 📦   | Document database                                                                                                                                               | PVE2       | 🔒       |
-| ✅     | **OAuth2 Proxy**                                       | 📦   | Reverse-proxy authentication layer                                                                                                                              | PVE2       | 🔒       |
-| ✅     | **Open Terminal**                                      | 🐳   | Web-based terminal access                                                                                                                                       | NAS        | 🔒       |
-| ✅     | **Open WebUI**                                         | 📦   | AI chat interface with local and remote LLMs.                                                                                                                   | PVE2       | 🌐       |
-| ✅     | **PatchMon**                                           | 📦   | Linux patch/update monitoring                                                                                                                                   | PVE1       | 🔒       |
-| ✅     | **Pi.Alert**                                           | 📦   | Network device presence and intrusion alerting                                                                                                                  | PVE1       | 🔒       |
-| ✅     | **Portainer**                                          | 🐳   | Docker management UI.<br />I have a free business license with GitHub SSO support.                                                                              | NAS        | 🌐       |
-| ✅     | **PostgreSQL**                                         | 📦   | Relational database server                                                                                                                                      | PVE2       | 🔒       |
-| ✅     | **Protonmail Bridge**                                  | 📦   | Protonmail IMAP/SMTP bridge                                                                                                                                     | PVE1       | 🔒       |
-| ✅     | **Proxmox QDevice**                                    | 🐳   | Quorum device for the Proxmox cluster                                                                                                                           | NAS        | 🔒       |
-| ✅     | **PVE Scripts Local**                                  | 📦   | Community-scripts local development/testing environment                                                                                                         | PVE2       | 🔒       |
-| ✅     | **Rackula**                                             | 📦   | Server rack planning/visualization tool                                                                                                                         | PVE1       | 🔒       |
-| ✅     | **Reactive Resume**                                    | 📦   | Open-source resume builder                                                                                                                                      | PVE2       | 🔒       |
-| ✅     | **Scanopy**                                            | 📦   | Network discovery and inventory daemon                                                                                                                          | PVE2       | 🔒       |
-| ✅     | **Snapotter**                                          | 📦   | Proxmox snapshot management tool                                                                                                                                     | PVE2       | 🔒       |
-| ✅     | **SnowShare**                                          | 📦   | File sharing service                                                                                                                                            | PVE2       | 🔒       |
-| ❌     | **SparkyFitness**                                      | 📦   | Self-hosted fitness tracker (currently stopped)                                                                                                                 | PVE1       | —        |
-| ✅     | **Speedtest Tracker**                                  | 📦   | Automated internet speed monitoring                                                                                                                             | PVE1       | 🔒       |
-| ✅     | **Sure**                                               | 📦   | Personal finance manager                                                                                                                                        | PVE2       | 🔒       |
-| ✅     | **[Tor Snowflake](https://snowflake.torproject.org/)** | 📦   | Donates bandwidth to help Tor users bypass censorship.<br />Highly recommend to install the browser extension wherever possible.                                | PVE1       | n.A.     |
-| ✅     | **WindowsServer2022**                                  | 🖥️   | Windows Server VM used for testing/AD lab purposes                                                                                                              | PVE2       | 🔒       |
-| ✅     | **Zabbix**                                             | 📦   | Infrastructure monitoring platform                                                                                                                              | PVE2       | 🔒       |
-| ✅     | **Zoraxy**                                             | 📦   | Reverse proxy with automatic SSL                                                                                                                                | PVE2       | 🌐       |
+| Status | Service                                                     | Type | Description                                                                                                                                                                                                                                                                                          | Host        | Exposure |
+| ------ | ----------------------------------------------------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | -------- |
+| ✅     | **APT-Cacher NG**                                     | 📦   | Caching proxy for APT package downloads                                                                                                                                                                                                                                                              | PVE1        | 🔒       |
+| ❌     | **Atom**                                              | 📦   | Archival program I set up specifically for genealogy documents. Not yet fully configured.                                                                                                                                                                                                            | PVE1        | —       |
+| ✅     | **Auth**                                              | 📦   | Authentication/SSO support                                                                                                                                                                                                                                                                           | PVE2        | 🔒       |
+| ✅     | **Autocaliweb**                                       | 📦   | Calibre-Web fork for self-hosted ebook library management                                                                                                                                                                                                                                            | PVE2        | 🔒       |
+| ✅     | **Baikal**                                            | 📦   | CalDAV/CardDAV server for calendar and contact synchronization.<br />Replaces the old Synology WebDAV Calendar & Contacts setup.                                                                                                                                                                     | PVE2        | 🌐       |
+| ✅     | **BentoPDF**                                          | 📦   | Browser-based PDF toolkit                                                                                                                                                                                                                                                                            | PVE2        | 🔒       |
+| ❌     | **Bon Importer**                                      | 📦   | Receipt (Bon) importer, own project. Hope to publish it soon!                                                                                                                                                                                                                                        | PVE2        | —       |
+| ✅     | **ByteStash**                                         | 📦   | Self-hosted code snippet manager                                                                                                                                                                                                                                                                     | PVE1        | 🔒       |
+| ✅     | **ConvertX**                                          | 📦   | Self-hosted file format conversion tool                                                                                                                                                                                                                                                              | PVE2        | 🔒       |
+| ✅     | **Databasus**                                         | 🐳   | Database backup program. Though the DB LXCs get backed up daily to a dedicated HDD on the NAS, I prefer to also have them in a more accessible format.                                                                                                                                               | NAS         | 🔒       |
+| ✅     | **Domain Monitor**                                    | 📦   | Domain and SSL certificate monitoring                                                                                                                                                                                                                                                                | PVE1        | 🔒       |
+| ✅     | **DrawDB**                                            | 📦   | Database schema diagram designer                                                                                                                                                                                                                                                                     | PVE1        | 🔒       |
+| ✅     | **Drawio**                                            | 🐳   | Diagramming and flowchart tool                                                                                                                                                                                                                                                                       | NAS         | 🔒       |
+| ✅     | **Excalidraw**                                        | 📦   | Collaborative whiteboard/sketching tool                                                                                                                                                                                                                                                              | PVE1        | 🔒       |
+| ✅     | **Gitea**                                             | 📦   | Lightweight Git service for self-hosted repositories.<br />I like to mirror repos there that run the risk of being censored, like VPN and encryption protocols.                                                                                                                                      | PVE2        | 🌐       |
+| ❌     | **Gramps Web**                                        | 📦   | Genealogy record web app (currently stopped)                                                                                                                                                                                                                                                         | PVE2        | —       |
+| ✅     | **Homarr**                                            | 📦   | Personal homelab dashboard. From all the dashboards I tried, this one is the easiest to configure, because it can be done interactively and not via some backend yaml.                                                                                                                               | PVE2        | 🌐       |
+| ✅     | **Home Assistant**                                    | 🐳   | Home automation platform.<br />Currently only serving as a CalDav bridge for homarr, since I don't have the money for the hardware to build a true homelab.                                                                                                                                          | NAS         | 🔒       |
+| ✅     | **Homebox**                                           | 📦   | Self-hosted home inventory and asset tracker.<br />Tried and worked with snipeIT before, but that's overkill for individuals. Homebox is much more fitting here (and has a prettier UI).                                                                                                            | PVE1        | 🌐       |
+| ✅     | **IT-Tools**                                          | 🐳   | Collection of developer utilities                                                                                                                                                                                                                                                                    | NAS         | 🌐       |
+| ✅     | **iVentoy**                                           | 📦   | Network PXE boot deployment tool.                                                                                                                                                                                                                                                                    | PVE1        | 🔒       |
+| ✅     | **Jellyfin**                                          | 🐳   | Free media system for streaming music, movies, and TV shows.<br />I also have a plugin for ebooks installed, so I have all kinds of media in one app.                                                                                                                                                | NAS         | 🌐       |
+| ✅     | **Karakeep**                                          | 📦   | Bookmark and link manager.<br />Another favorite.<br />The chaotic filing system in this app is much more effective than rigid hierarchies. Just throw links in there and retrieval is enabled through (AI-)tagging and full-text search. A browser extension and an Android app are also included. | PVE2        | 🌐       |
+| ✅     | **Kiwix**                                             | 🐳   | Offline wiki/content reader                                                                                                                                                                                                                                                                          | NAS         | 🔒       |
+| ❌     | **Koillection**                                       | 📦   | Collection management tool (currently stopped)                                                                                                                                                                                                                                                       | PVE1        | —       |
+| ✅     | **LinkStack**                                         | 📦   | Personal link-in-bio hub                                                                                                                                                                                                                                                                             | PVE2        | 🔒       |
+| ✅     | **LLDAP**                                             | 📦   | Lightweight LDAP server for centralized user management.<br />Not really in use yet.                                                                                                                                                                                                                 | PVE2        | 🔒       |
+| ✅     | **LM Studio**                                         | 💻   | Local LLM inference, OpenAI-compatible API server. Headless systemd service on the gaming PC (shared model/config storage across both CachyOS installs), plus a small always-on model on ai-hub via the official llmster daemon.                                                                     | PC + ai-hub | 🔒       |
+| ✅     | **MariaDB**                                           | 📦   | Relational database server                                                                                                                                                                                                                                                                           | PVE2        | 🔒       |
+| ✅     | **Mini QR**                                           | 📦   | QR code generator                                                                                                                                                                                                                                                                                    | PVE1        | 🔒       |
+| ✅     | **MongoDB**                                           | 📦   | Document database                                                                                                                                                                                                                                                                                    | PVE2        | 🔒       |
+| ✅     | **OAuth2 Proxy**                                      | 📦   | Reverse-proxy authentication layer. Very useful for apps like snapotter and bentopdf where I dont want to use auth for convenience sake, but also don't want random persons to have access.                                                                                                          | PVE2        | 🔒       |
+| ✅     | **Open Terminal**                                     | 🐳   | Terminal sandbox for OpenwebUI models.                                                                                                                                                                                                                                                               | PVE2/AI-Hub | 🔒       |
+| ✅     | **Open WebUI**                                        | 📦   | AI chat interface with local and remote LLMs.                                                                                                                                                                                                                                                        | PVE2        | 🌐       |
+| ✅     | **PatchMon**                                          | 📦   | Linux patch/update monitoring                                                                                                                                                                                                                                                                        | PVE1        | 🔒       |
+| ✅     | **Pi.Alert**                                          | 📦   | Network device presence and intrusion alerting. Great for looking up IP addresses quickly without having to login to the router admin panel.                                                                                                                                                         | PVE1        | 🔒       |
+| ✅     | **Portainer**                                         | 🐳   | Docker management UI.<br />I have a free business license with GitHub SSO support. It manages three environments: NAS (docker, host), AI-Hub (podman, various MCPs) and RPi4 (also podman).                                                                                                          | NAS         | 🌐       |
+| ✅     | **PostgreSQL**                                        | 📦   | Relational database server.<br />My main DB I point every compatible app to.                                                                                                                                                                                                                         | PVE2        | 🔒       |
+| ✅     | **Protonmail Bridge**                                 | 📦   | Protonmail IMAP/SMTP bridge                                                                                                                                                                                                                                                                          | PVE1        | 🔒       |
+| ✅     | **Proxmox QDevice**                                   | 🐳   | Quorum device for the Proxmox cluster                                                                                                                                                                                                                                                                | NAS         | 🔒       |
+| ✅     | **PVE Scripts Local**                                 | 📦   | Community-scripts local development/testing environment. LOVE that thing!                                                                                                                                                                                                                            | PVE2        | 🔒       |
+| ✅     | **Rackula**                                           | 📦   | Server rack planning/visualization tool.<br />Not yet in use, but it will be once I can afford a real rack.                                                                                                                                                                                          | PVE1        | 🔒       |
+| ✅     | **Reactive Resume**                                   | 📦   | Open-source resume builder                                                                                                                                                                                                                                                                           | PVE2        | 🌐       |
+| ✅     | **Scanopy**                                           | 📦   | Network discovery and inventory daemon                                                                                                                                                                                                                                                               | PVE2        | 🔒       |
+| ✅     | **Snapotter**                                         | 📦   | Image processing toolbox with 50+ tools.                                                                                                                                                                                                                                                             | PVE2        | 🔒       |
+| ✅     | **SnowShare**                                         | 📦   | File, text and link sharing service.<br />I use it for file requests since Ugreens solution doesn't allow for no-expiration of file request links.                                                                                                                                                  | PVE2        | 🔒       |
+| ❌     | **SparkyFitness**                                     | 📦   | Self-hosted fitness tracker (currently stopped)                                                                                                                                                                                                                                                      | PVE1        | —       |
+| ✅     | **Speedtest Tracker**                                 | 📦   | Automated internet speed monitoring                                                                                                                                                                                                                                                                  | PVE1        | 🔒       |
+| ✅     | **Sure**                                              | 📦   | Personal finance manager                                                                                                                                                                                                                                                                             | PVE2        | 🔒       |
+| ✅     | **[Tor Snowflake](https://snowflake.torproject.org/)** | 📦   | Donates bandwidth to help Tor users bypass censorship.<br />Highly recommend to install the browser extension wherever possible.                                                                                                                                                                     | PVE1        | n.A.     |
+| ✅     | **WindowsServer2022**                                 | 🖥️ | Windows Server VM used for testing and learning purposes.                                                                                                                                                                                                                                           | PVE2        | 🔒       |
+| ✅     | **Zabbix**                                            | 📦   | Infrastructure monitoring platform.<br />Not yet setup, another huge rabbit-hole to go down into.                                                                                                                                                                                                    | PVE2        | 🔒       |
+| ✅     | **Zoraxy**                                            | 📦   | Reverse proxy with automatic SSL.<br />Very nice UI, much faster and easier to learn than the alternatives I tested.                                                                                                                                                                                 | PVE2        | 🔒       |
 
 ### Legend
 
@@ -236,7 +233,7 @@ This is a list of services I host at the moment:
 | 🐳     | Docker container                   |
 | 📦     | LXC container / system package     |
 | 💻     | Desktop application                |
-| 🖥️     | Virtual machine                    |
+| 🖥️   | Virtual machine                    |
 | NAS    | Ugreen DXP2800 NAS                 |
 | PC     | Desktop/Gaming PC                  |
 | PVE1   | Proxmox Node 1 (ThinkCentre M630e) |
@@ -248,9 +245,11 @@ This is a list of services I host at the moment:
 
 # AI Stack
 
-The AI stack lives entirely on one LXC on PVE2 (hostname `ai-hub` — still shows up as `openwebui` in some of my older notes, need to fix that). Open WebUI is the front door; behind it sits Hermes, a small Python agent gateway I built to run scheduled cron jobs (it checks my job-application inbox every morning and updates a Notion tracker, for example) and uses Signal as its gateway/delivery channel. The Conduit Android app is the mobile client channel into Open WebUI. Anything the agent needs beyond raw chat — web search, code search, database access, container management, network discovery — comes through the mcpo bridge proxying six stdio MCP servers (sequential-thinking, firecrawl, notion, tavily, portainer, scanopy) plus MCPJungle, an MCP gateway fronting eleven upstream MCP servers (baikal, dbhub, homarr, homebox, karakeep, patchmon, portainer, protonmail, proxmox, reactive-resume, sure). Long-term memory across sessions is handled by Honcho's managed cloud offering. Inference comes from LM Studio — headless on the gaming PC for bigger models, plus a small always-on model on ai-hub via the official llmster daemon — with cloud models via xAI/Grok and OpenRouter routed through Hermes.
+The AI stack lives entirely on one LXC on PVE2. Open WebUI is the front door; behind it sits Hermes which uses Signal as its gateway/delivery channel. The [Conduit Android app](https://play.google.com/store/apps/details?id=app.cogwheel.conduit) is the mobile client channel for Open WebUI. Anything the agent needs beyond raw chat — web search, code search, database access, container management, network discovery — comes through the mcpo bridge proxying multiple stdio and http MCP servers (e.g. protonmail-bridge, notion, patchmon, portainer, scanopy). MCPJungle, an MCP gateway fronting all my local MCP servers of self-hosted apps (baikal, dbhub, homarr, homebox, karakeep, patchmon, portainer, protonmail, proxmox, reactive-resume, sure) exposes different toolgroups for hermes and OWU.
 
-Diagram below is generated from the actual live service/port state on the box, not from what I remember configuring, so it should stay accurate as long as I keep re-deriving it instead of hand-editing.
+Long-term memory across sessions is handled by Honcho's managed cloud offering. Inference comes from LM Studio — headless on the gaming PC for bigger models, plus a small always-on model on ai-hub via the official llmster daemon — with cloud models via xAI/Grok and OpenRouter routed through Hermes.
+
+The diagram below is generated from the actual live service/port state on the box, not from what I remember configuring, so it stays accurate and up to date.
 
 ```mermaid
 flowchart TB
@@ -262,12 +261,12 @@ flowchart TB
     end
 
     subgraph FRONTEND["Frontend"]
-        direction LR
+        direction TB
         OWU["Open WebUI"]
     end
 
     subgraph AGENTS["Agent layer"]
-        direction LR
+        direction TB
         HERMES["Hermes<br/>agent gateway"]
         CRON["Hermes cron<br/>scheduled jobs"]
         CLIAGENTS["CLI agents<br/>Claude Code · Grok · vibe"]
@@ -281,10 +280,15 @@ flowchart TB
 
     subgraph PROVIDERS["Model providers"]
         direction LR
-        LMSPC["LM Studio<br/>gaming PC · large models"]
-        LMSHUB["LM Studio llmster<br/>ai-hub · small triage model"]
+        subgraph LM[" "]
+            direction LR
+            LMSPC["gaming PC<br/>large"]
+            LMSHUB["ai-hub<br/>small"]
+        end
         XAI["xAI Grok<br/>cloud"]
         OPENROUTER["OpenRouter<br/>cloud"]
+        NOUSPORTAL["Nous Portal<br/>cloud"]
+        MISC["Mistral, Ollama cloud & any other API key I can get my hands on :p"]
     end
 
     subgraph BACKING["Memory & supporting services"]
@@ -295,13 +299,12 @@ flowchart TB
         CODESRV["code-server"]
     end
 
-    CHANNELS --> FRONTEND
+    CONDUIT --> OWU
     SIGNALAPP -. "gateway channel" .-> HERMES
-    FRONTEND --> AGENTS
-    AGENTS --> MCPL
-    AGENTS --> PROVIDERS
-    FRONTEND -. "memory filter" .-> HONCHO
-    AGENTS -.-> BACKING
+    HERMES --> MCPL
+    HERMES --> PROVIDERS
+    OWU -. "memory filter" .-> HONCHO
+    HERMES -.-> BACKING
 
     classDef channels fill:#E64980,color:#fff,stroke:#A61E4D
     classDef frontend fill:#4C6EF5,color:#fff,stroke:#364FC7
@@ -314,6 +317,6 @@ flowchart TB
     class OWU frontend
     class HERMES,CRON,CLIAGENTS agent
     class MCPO,JUNGLE mcp
-    class LMSPC,LMSHUB,XAI,OPENROUTER provider
+    class LMSPC,LMSHUB,XAI,OPENROUTER,NOUSPORTAL,MISC provider
     class HONCHO,REDIS,TTS,CODESRV backing
 ```
