@@ -265,9 +265,9 @@ This is a list of services I host at the moment:
 
 # AI Stack
 
-The AI stack lives entirely on one LXC on PVE2. Open WebUI is the front door; behind it sits Hermes which uses Signal as its gateway/delivery channel. The [Conduit Android app](https://play.google.com/store/apps/details?id=app.cogwheel.conduit) is the mobile client channel for Open WebUI. Anything the agent needs beyond raw chat — web search, code search, database access, container management, network discovery — comes through the mcpo bridge proxying multiple stdio and http MCP servers (e.g. protonmail-bridge, notion, patchmon, portainer, scanopy). MCPJungle, an MCP gateway fronting all my local MCP servers of self-hosted apps (baikal, dbhub, homarr, homebox, karakeep, patchmon, portainer, protonmail, proxmox, reactive-resume, sure) exposes different toolgroups for hermes and OWU.
+The AI stack lives on one LXC on PVE2, with a shared code-execution sandbox offloaded to the Raspberry Pi 4. Open WebUI is the front door — reached via browser or the [Conduit Android app](https://play.google.com/store/apps/details?id=app.cogwheel.conduit). Hermes sits behind it, reachable over Signal (gateway/delivery channel), Tailscale SSH and its own dashboard (Nous Portal auth). The CLI agents (Claude Code, Grok, vibe) are driven from the Claude Android app and from code-server — a browser IDE I reach over Tailscale from the laptop when away.
 
-Long-term memory across sessions is handled by Honcho's managed cloud offering. Inference comes from LM Studio — headless on the gaming PC for bigger models, plus a small always-on model on ai-hub via the official llmster daemon — with cloud models via xAI/Grok and OpenRouter routed through Hermes.
+Open WebUI keeps its messages, users and config in the PostgreSQL container and uses Redis for cache/RAG. Two stores are shared across Open WebUI, Hermes and the CLI agents: the Notion knowledgebase (retrieval/RAG; a pgvector store is planned but not yet configured) and Honcho (managed-cloud long-term memory). Code execution runs in a shared sandbox on the Raspberry Pi 4, with a separate sudo user per agent.
 
 The diagram below is generated from the actual live service/port state on the box, not from what I remember configuring, so it stays accurate and up to date.
 
@@ -276,67 +276,97 @@ flowchart TB
     subgraph CHANNELS["Channels"]
         direction LR
         BROWSER(["Browser"])
-        CONDUIT(["Conduit app<br/>Android"])
-        SIGNALAPP(["Signal<br/>Android"])
+        CONDUIT(["Conduit · Android"])
+        SIGNALAPP(["Signal · Android"])
+        TSSH(["Tailscale SSH"])
+        CLAUDEAPP(["Claude · Android"])
+        CODESRV(["code-server<br/>remote IDE via Tailscale"])
+        HDASH(["Hermes dashboard<br/>Nous Portal auth"])
     end
 
-    subgraph FRONTEND["Frontend"]
-        direction TB
+    subgraph APP["Frontend & agents"]
+        direction LR
         OWU["Open WebUI"]
-    end
-
-    subgraph AGENTS["Agent layer"]
-        direction TB
-        HERMES["Hermes<br/>agent gateway"]
-        CRON["Hermes cron<br/>scheduled jobs"]
+        HERMES["Hermes · agent gateway · cron jobs"]
         CLIAGENTS["CLI agents<br/>Claude Code · Grok · vibe"]
     end
 
     subgraph MCPL["MCP tool layer"]
         direction LR
-        MCPO["mcpo bridge<br/>sequential-thinking · firecrawl · notion<br/>tavily · portainer · scanopy"]
-        JUNGLE["MCPJungle gateway<br/>baikal · dbhub · homarr · homebox · karakeep<br/>patchmon · portainer · protonmail · proxmox<br/>reactive-resume · sure"]
+        JUNGLE["MCPJungle gateway · self-hosted MCPs<br/>baikal · dbhub · homarr · homebox · karakeep · patchmon<br/>portainer · protonmail · proxmox · reactive-resume · sure"]
+        MCPO["mcpo bridge · remote MCPs<br/>tavily · firecrawl · notion · sequential-thinking"]
     end
 
     subgraph PROVIDERS["Model providers"]
         direction LR
-        subgraph LM[" "]
-            direction LR
-            LMSPC["gaming PC<br/>large"]
-            LMSHUB["ai-hub<br/>small"]
-        end
-        XAI["xAI Grok<br/>cloud"]
-        OPENROUTER["OpenRouter<br/>cloud"]
-        NOUSPORTAL["Nous Portal<br/>cloud"]
-        MISC["Mistral, Ollama cloud & any other API key I can get my hands on :p"]
+        LMSPC["gaming PC · LM Studio · large"]
+        LMSHUB["ai-hub · llama.cpp (llmster) · small"]
+        XAI["xAI Grok · cloud"]
+        CLAUDE["Claude API · cloud"]
+        NOUSPORTAL["Nous Portal · cloud"]
+        MISC["Mistral, Ollama cloud & any other API key :p"]
     end
 
-    subgraph BACKING["Memory & supporting services"]
+    subgraph SHARED["Shared memory & knowledge"]
         direction LR
-        HONCHO["Honcho<br/>managed cloud memory"]
-        REDIS["Redis<br/>cache/RAG"]
-        TTS["Piper TTS"]
-        CODESRV["code-server"]
+        HONCHO["Honcho · managed cloud memory"]
+        NOTIONKB["Notion · knowledgebase"]
     end
 
+    subgraph OWUBACK["Open WebUI services"]
+        direction LR
+        POSTGRES["PostgreSQL<br/>messages · users · config"]
+        REDIS["Redis · cache/RAG"]
+        TTS["Piper TTS"]
+    end
+
+    HERMESBACK["Hermes state<br/>sessions · routing · cron store"]
+
+    SANDBOX["Sandbox · Raspberry Pi 4<br/>per-agent sudo users"]
+
+    BROWSER --> OWU
     CONDUIT --> OWU
-    SIGNALAPP -. "gateway channel" .-> HERMES
+    SIGNALAPP -. "gateway" .-> HERMES
+    TSSH -. "SSH" .-> HERMES
+    HDASH -. "dashboard" .-> HERMES
+    CLAUDEAPP --> CLIAGENTS
+    CODESRV --> CLIAGENTS
+
+    OWU --> MCPL
+    OWU --> PROVIDERS
     HERMES --> MCPL
     HERMES --> PROVIDERS
-    OWU -. "memory filter" .-> HONCHO
-    HERMES -.-> BACKING
+    CLIAGENTS --> MCPL
+
+    OWU --> OWUBACK
+    HERMES --> HERMESBACK
+    OWU -. "memory · KB" .-> SHARED
+    HERMES -. "memory · KB" .-> SHARED
+    CLIAGENTS -. "memory · KB" .-> SHARED
+
+    HERMES --> SANDBOX
+    CLIAGENTS --> SANDBOX
+
+    CHANNELS ~~~ APP
+    MCPL ~~~ PROVIDERS
+    PROVIDERS ~~~ SHARED
+    SHARED ~~~ OWUBACK
+    OWUBACK ~~~ HERMESBACK
+    HERMESBACK ~~~ SANDBOX
 
     classDef channels fill:#E64980,color:#fff,stroke:#A61E4D
     classDef frontend fill:#4C6EF5,color:#fff,stroke:#364FC7
     classDef agent fill:#F76707,color:#fff,stroke:#D9480F
     classDef mcp fill:#0CA678,color:#fff,stroke:#087F5B
+    classDef mcpremote fill:#868E96,color:#fff,stroke:#495057
     classDef provider fill:#7048E8,color:#fff,stroke:#5F3DC4
     classDef backing fill:#868E96,color:#fff,stroke:#495057
 
-    class BROWSER,CONDUIT,SIGNALAPP channels
+    class BROWSER,CONDUIT,SIGNALAPP,TSSH,CLAUDEAPP,CODESRV,HDASH channels
     class OWU frontend
-    class HERMES,CRON,CLIAGENTS agent
-    class MCPO,JUNGLE mcp
-    class LMSPC,LMSHUB,XAI,OPENROUTER,NOUSPORTAL,MISC provider
-    class HONCHO,REDIS,TTS,CODESRV backing
+    class HERMES,CLIAGENTS agent
+    class JUNGLE mcp
+    class MCPO mcpremote
+    class LMSPC,LMSHUB,XAI,CLAUDE,NOUSPORTAL,MISC provider
+    class HONCHO,NOTIONKB,POSTGRES,REDIS,TTS,HERMESBACK,SANDBOX backing
 ```
