@@ -281,15 +281,6 @@ flowchart TB
         CODESRV(["code-server<br/>remote IDE via Tailscale"])
     end
 
-    subgraph STANDARD["Official standard chatbot apps"]
-        direction TB
-        OFFGROK["Grok"]
-        OFFCLAUDE["Claude"]
-        OFFCOPILOT["Copilot (GitHub)"]
-        OFFMISTRAL["Mistral Vibe"]
-        OFFGROK ~~~ OFFCLAUDE ~~~ OFFCOPILOT ~~~ OFFMISTRAL
-    end
-
     subgraph APP["Frontend & agents"]
         direction LR
         OWU["Open WebUI"]
@@ -362,7 +353,6 @@ flowchart TB
     classDef mcpremote fill:#868E96,color:#fff,stroke:#495057
     classDef provider fill:#7048E8,color:#fff,stroke:#5F3DC4
     classDef backing fill:#868E96,color:#fff,stroke:#495057
-    classDef standard fill:#9775FA,color:#fff,stroke:#7048E8
 
     class OWUACCESS,HERMESACCESS,STDAPPS,CODESRV channels
     class OWU frontend
@@ -371,5 +361,4 @@ flowchart TB
     class MCPO_GW mcpremote
     class LMSPC,LMSHUB,XAI,CLAUDE,NOUSPORTAL,MISC provider
     class HONCHO,NOTIONKB,POSTGRES,REDIS,TTS,SANDBOX backing
-    class OFFGROK,OFFCLAUDE,OFFCOPILOT,OFFMISTRAL standard
 ```
