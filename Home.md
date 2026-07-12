@@ -322,6 +322,13 @@ flowchart TB
         NOTIONKB["Notion · knowledgebase"]
     end
 
+    subgraph MIDDLE[" "]
+        direction LR
+        MCPL
+        PROVIDERS
+        SHARED
+    end
+
     subgraph OWUBACK["Open WebUI services"]
         direction TB
         POSTGRES["PostgreSQL<br/>messages · users · config"]
@@ -360,12 +367,9 @@ flowchart TB
     HERMES --> SANDBOX
     CLIAGENTS --> SANDBOX
 
-    %% Place the three key boxes beside each other
-    MCPL ~~~ PROVIDERS ~~~ SHARED
-
     %% Vertical flow
-    APP ~~~ MCPL
-    SHARED ~~~ OWUBACK
+    APP ~~~ MIDDLE
+    MIDDLE ~~~ OWUBACK
     OWUBACK ~~~ HERMESBACK
     HERMESBACK ~~~ SANDBOX
 
