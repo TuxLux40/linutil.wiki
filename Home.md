@@ -303,24 +303,9 @@ flowchart TB
 
     subgraph MCPL["MCP tool layer"]
         direction TB
-        JUNGLE_GW["MCPJungle gateway · self-hosted"]
-        MCP_BAIKAL["baikal"]
-        MCP_DBHUB["dbhub"]
-        MCP_HOMARR["homarr"]
-        MCP_HOMEBOX["homebox"]
-        MCP_KARAKEEP["karakeep"]
-        MCP_PATCHMON["patchmon"]
-        MCP_PORTAINER["portainer"]
-        MCP_PROTONMAIL["protonmail"]
-        MCP_PROXMOX["proxmox"]
-        MCP_RR["reactive-resume"]
-        MCP_SURE["sure"]
-        MCPO_GW["mcpo bridge · remote"]
-        MCP_TAVILY["tavily"]
-        MCP_FIRECRAWL["firecrawl"]
-        MCP_NOTION["notion"]
-        MCP_SEQ["sequential-thinking"]
-        JUNGLE_GW ~~~ MCP_BAIKAL ~~~ MCP_DBHUB ~~~ MCP_HOMARR ~~~ MCP_HOMEBOX ~~~ MCP_KARAKEEP ~~~ MCP_PATCHMON ~~~ MCP_PORTAINER ~~~ MCP_PROTONMAIL ~~~ MCP_PROXMOX ~~~ MCP_RR ~~~ MCP_SURE ~~~ MCPO_GW ~~~ MCP_TAVILY ~~~ MCP_FIRECRAWL ~~~ MCP_NOTION ~~~ MCP_SEQ
+        JUNGLE_GW["MCPJungle gateway · self-hosted MCPs<br/>baikal · dbhub · homarr · homebox<br/>karakeep · patchmon · portainer · protonmail<br/>proxmox · reactive-resume · sure"]
+        MCPO_GW["mcpo bridge · remote MCPs<br/>tavily · firecrawl · notion · sequential-thinking"]
+        JUNGLE_GW ~~~ MCPO_GW
     end
 
     subgraph PROVIDERS["Model providers"]
@@ -389,8 +374,8 @@ flowchart TB
     class BROWSER,CONDUIT,SIGNALAPP,TSSH,CLAUDEAPP,CODESRV,HDASH channels
     class OWU frontend
     class HERMES,CLIAGENTS agent
-    class JUNGLE_GW,MCP_BAIKAL,MCP_DBHUB,MCP_HOMARR,MCP_HOMEBOX,MCP_KARAKEEP,MCP_PATCHMON,MCP_PORTAINER,MCP_PROTONMAIL,MCP_PROXMOX,MCP_RR,MCP_SURE mcp
-    class MCPO_GW,MCP_TAVILY,MCP_FIRECRAWL,MCP_NOTION,MCP_SEQ mcpremote
+    class JUNGLE_GW mcp
+    class MCPO_GW mcpremote
     class LMSPC,LMSHUB,XAI,CLAUDE,NOUSPORTAL,MISC provider
     class HONCHO,NOTIONKB,POSTGRES,REDIS,TTS,SANDBOX backing
     class OFFGROK,OFFCLAUDE,OFFLUMO,OFFCOPILOT,OFFMISTRAL standard
