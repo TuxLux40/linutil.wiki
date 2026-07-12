@@ -265,7 +265,7 @@ This is a list of services I host at the moment:
 
 # AI Stack
 
-The AI stack lives on one LXC on PVE2, with a shared code-execution sandbox offloaded to the Raspberry Pi 4. Open WebUI is the front door — reached via browser or the [Conduit Android app](https://play.google.com/store/apps/details?id=app.cogwheel.conduit). Hermes sits behind it, reachable over Signal (gateway/delivery channel), Tailscale SSH and its own dashboard (Nous Portal auth). The CLI agents (Claude Code, Grok, vibe) are driven from the Claude Android app and from code-server — a browser IDE I reach over Tailscale from the laptop when away.
+The AI stack lives on one LXC on PVE2, with a shared code-execution sandbox offloaded to the Raspberry Pi 4. Open WebUI is the front door — reached via browser or the [Conduit Android app](https://play.google.com/store/apps/details?id=app.cogwheel.conduit). Hermes sits behind it, reachable over Signal (gateway/delivery channel), Tailscale SSH and its own dashboard (Nous Portal auth). The CLI agents (Claude Code, Grok, Copilot, vibe) are driven from the Claude Android app and from code-server — a browser IDE I reach over Tailscale from the laptop when away.
 
 Open WebUI keeps its messages, users and config in the PostgreSQL container and uses Redis for cache/RAG. Two stores are shared across Open WebUI, Hermes and the CLI agents: the Notion knowledgebase (retrieval/RAG; a pgvector store is planned but not yet configured) and Honcho (managed-cloud long-term memory). Code execution runs in a shared sandbox on the Raspberry Pi 4, with a separate sudo user per agent.
 
@@ -279,26 +279,35 @@ flowchart TB
         CONDUIT(["Conduit · Android"])
         SIGNALAPP(["Signal · Android"])
         TSSH(["Tailscale SSH"])
+        HDASH(["Hermes dashboard<br/>Nous Portal auth"])
         CLAUDEAPP(["Claude · Android"])
         CODESRV(["code-server<br/>remote IDE via Tailscale"])
-        HDASH(["Hermes dashboard<br/>Nous Portal auth"])
+    end
+
+    subgraph STANDARD["Official standard chatbot apps"]
+        direction TB
+        OFFGROK["Grok"]
+        OFFCLAUDE["Claude"]
+        OFFLUMO["Lumo"]
+        OFFCOPILOT["Copilot (GitHub)"]
+        OFFMISTRAL["Mistral Vibe"]
     end
 
     subgraph APP["Frontend & agents"]
         direction LR
         OWU["Open WebUI"]
-        HERMES["Hermes · agent gateway · cron jobs"]
-        CLIAGENTS["CLI agents<br/>Claude Code · Grok · vibe"]
+        HERMES["Hermes · orchestration / management"]
+        CLIAGENTS["CLI agents<br/>Claude Code · Grok · Copilot · vibe"]
     end
 
     subgraph MCPL["MCP tool layer"]
-        direction LR
+        direction TB
         JUNGLE["MCPJungle gateway · self-hosted MCPs<br/>baikal · dbhub · homarr · homebox · karakeep · patchmon<br/>portainer · protonmail · proxmox · reactive-resume · sure"]
         MCPO["mcpo bridge · remote MCPs<br/>tavily · firecrawl · notion · sequential-thinking"]
     end
 
     subgraph PROVIDERS["Model providers"]
-        direction LR
+        direction TB
         LMSPC["gaming PC · LM Studio · large"]
         LMSHUB["ai-hub · llama.cpp (llmster) · small"]
         XAI["xAI Grok · cloud"]
@@ -308,13 +317,13 @@ flowchart TB
     end
 
     subgraph SHARED["Shared memory & knowledge"]
-        direction LR
+        direction TB
         HONCHO["Honcho · managed cloud memory"]
         NOTIONKB["Notion · knowledgebase"]
     end
 
     subgraph OWUBACK["Open WebUI services"]
-        direction LR
+        direction TB
         POSTGRES["PostgreSQL<br/>messages · users · config"]
         REDIS["Redis · cache/RAG"]
         TTS["Piper TTS"]
@@ -324,32 +333,38 @@ flowchart TB
 
     SANDBOX["Sandbox · Raspberry Pi 4<br/>per-agent sudo users"]
 
+    %% Access channels
     BROWSER --> OWU
     CONDUIT --> OWU
     SIGNALAPP -. "gateway" .-> HERMES
     TSSH -. "SSH" .-> HERMES
     HDASH -. "dashboard" .-> HERMES
     CLAUDEAPP --> CLIAGENTS
-    CODESRV --> CLIAGENTS
+    CODESRV --> APP
 
+    %% Official chatbot apps → model providers
+    OFFGROK --> XAI
+    OFFCLAUDE --> CLAUDE
+    OFFLUMO --> MISC
+    OFFCOPILOT --> MISC
+    OFFMISTRAL --> MISC
+
+    %% Reduced connections (to keep layout clean)
     OWU --> MCPL
-    OWU --> PROVIDERS
     HERMES --> MCPL
-    HERMES --> PROVIDERS
-    CLIAGENTS --> MCPL
+    CLIAGENTS --> PROVIDERS
 
     OWU --> OWUBACK
     HERMES --> HERMESBACK
-    OWU -. "memory · KB" .-> SHARED
-    HERMES -. "memory · KB" .-> SHARED
-    CLIAGENTS -. "memory · KB" .-> SHARED
 
     HERMES --> SANDBOX
     CLIAGENTS --> SANDBOX
 
-    CHANNELS ~~~ APP
-    MCPL ~~~ PROVIDERS
-    PROVIDERS ~~~ SHARED
+    %% Place the three key boxes beside each other
+    MCPL ~~~ PROVIDERS ~~~ SHARED
+
+    %% Vertical flow
+    APP ~~~ MCPL
     SHARED ~~~ OWUBACK
     OWUBACK ~~~ HERMESBACK
     HERMESBACK ~~~ SANDBOX
@@ -361,6 +376,7 @@ flowchart TB
     classDef mcpremote fill:#868E96,color:#fff,stroke:#495057
     classDef provider fill:#7048E8,color:#fff,stroke:#5F3DC4
     classDef backing fill:#868E96,color:#fff,stroke:#495057
+    classDef standard fill:#9775FA,color:#fff,stroke:#7048E8
 
     class BROWSER,CONDUIT,SIGNALAPP,TSSH,CLAUDEAPP,CODESRV,HDASH channels
     class OWU frontend
@@ -369,4 +385,5 @@ flowchart TB
     class MCPO mcpremote
     class LMSPC,LMSHUB,XAI,CLAUDE,NOUSPORTAL,MISC provider
     class HONCHO,NOTIONKB,POSTGRES,REDIS,TTS,HERMESBACK,SANDBOX backing
+    class OFFGROK,OFFCLAUDE,OFFLUMO,OFFCOPILOT,OFFMISTRAL standard
 ```
