@@ -1,12 +1,9 @@
 flowchart TB
     subgraph CHANNELS["Channels"]
         direction LR
-        BROWSER(["Browser"])
-        CONDUIT(["Conduit · Android"])
-        SIGNALAPP(["Signal · Android"])
-        TSSH(["Tailscale SSH"])
-        HDASH(["Hermes dashboard<br/>Nous Portal auth"])
-        CLAUDEAPP(["Claude · Android"])
+        OWUACCESS(["Open WebUI<br/>Browser · Conduit (Android)"])
+        HERMESACCESS(["Hermes<br/>Signal · Tailscale SSH · Dashboard (Nous auth)"])
+        STDAPPS(["Official standard chatbot apps"])
         CODESRV(["code-server<br/>remote IDE via Tailscale"])
     end
 
@@ -14,10 +11,9 @@ flowchart TB
         direction TB
         OFFGROK["Grok"]
         OFFCLAUDE["Claude"]
-        OFFLUMO["Lumo"]
         OFFCOPILOT["Copilot (GitHub)"]
         OFFMISTRAL["Mistral Vibe"]
-        OFFGROK ~~~ OFFCLAUDE ~~~ OFFLUMO ~~~ OFFCOPILOT ~~~ OFFMISTRAL
+        OFFGROK ~~~ OFFCLAUDE ~~~ OFFCOPILOT ~~~ OFFMISTRAL
     end
 
     subgraph APP["Frontend & agents"]
@@ -63,12 +59,9 @@ flowchart TB
     SANDBOX["Sandbox · Raspberry Pi 4<br/>per-agent sudo users"]
 
     %% Access channels
-    BROWSER --> OWU
-    CONDUIT --> OWU
-    SIGNALAPP -. "gateway" .-> HERMES
-    TSSH -. "SSH" .-> HERMES
-    HDASH -. "dashboard" .-> HERMES
-    CLAUDEAPP --> CLIAGENTS
+    OWUACCESS --> OWU
+    HERMESACCESS -. "gateway · SSH · dashboard" .-> HERMES
+    STDAPPS --> CLIAGENTS
     CODESRV --> APP
 
     %% Reduced connections (to keep layout clean)
@@ -97,11 +90,11 @@ flowchart TB
     classDef backing fill:#868E96,color:#fff,stroke:#495057
     classDef standard fill:#9775FA,color:#fff,stroke:#7048E8
 
-    class BROWSER,CONDUIT,SIGNALAPP,TSSH,CLAUDEAPP,CODESRV,HDASH channels
+    class OWUACCESS,HERMESACCESS,STDAPPS,CODESRV channels
     class OWU frontend
     class HERMES,CLIAGENTS agent
     class JUNGLE_GW mcp
     class MCPO_GW mcpremote
     class LMSPC,LMSHUB,XAI,CLAUDE,NOUSPORTAL,MISC provider
     class HONCHO,NOTIONKB,POSTGRES,REDIS,TTS,SANDBOX backing
-    class OFFGROK,OFFCLAUDE,OFFLUMO,OFFCOPILOT,OFFMISTRAL standard
+    class OFFGROK,OFFCLAUDE,OFFCOPILOT,OFFMISTRAL standard

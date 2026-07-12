@@ -267,7 +267,7 @@ This is a list of services I host at the moment:
 
 The AI stack lives on one LXC on PVE2, with a shared code-execution sandbox offloaded to the Raspberry Pi 4. Open WebUI is the front door — reached via browser or the [Conduit Android app](https://play.google.com/store/apps/details?id=app.cogwheel.conduit). Hermes sits behind it, reachable over Signal (gateway/delivery channel), Tailscale SSH and its own dashboard (Nous Portal auth). The CLI agents (Claude Code, Grok, Copilot, vibe) are driven from the Claude Android app and from code-server — a browser IDE I reach over Tailscale from the laptop when away.
 
-Open WebUI keeps its messages, users and config in the PostgreSQL container and uses Redis for cache/RAG. Two stores are shared across Open WebUI, Hermes and the CLI agents: the Notion knowledgebase (retrieval/RAG; a pgvector store is planned but not yet configured) and Honcho (managed-cloud long-term memory). Code execution runs in a shared sandbox on the Raspberry Pi 4, with a separate sudo user per agent.
+Open WebUI keeps its messages, users and config in a PostgreSQL container on Proxmox and uses Redis for cache/RAG. Two stores are shared across Open WebUI, Hermes and the CLI agents: the Notion knowledgebase (retrieval/RAG; a pgvector store is planned but not yet configured) and Honcho (managed-cloud long-term memory). Code execution runs in a shared sandbox on the Raspberry Pi 4, with a separate sudo user per agent.
 
 The diagram below is generated from the actual live service/port state on the box, not from what I remember configuring, so it stays accurate and up to date.
 
@@ -275,12 +275,9 @@ The diagram below is generated from the actual live service/port state on the bo
 flowchart TB
     subgraph CHANNELS["Channels"]
         direction LR
-        BROWSER(["Browser"])
-        CONDUIT(["Conduit · Android"])
-        SIGNALAPP(["Signal · Android"])
-        TSSH(["Tailscale SSH"])
-        HDASH(["Hermes dashboard<br/>Nous Portal auth"])
-        CLAUDEAPP(["Claude · Android"])
+        OWUACCESS(["Open WebUI<br/>Browser · Conduit (Android)"])
+        HERMESACCESS(["Hermes<br/>Signal · Tailscale SSH · Dashboard (Nous auth)"])
+        STDAPPS(["Official standard chatbot apps"])
         CODESRV(["code-server<br/>remote IDE via Tailscale"])
     end
 
@@ -288,10 +285,9 @@ flowchart TB
         direction TB
         OFFGROK["Grok"]
         OFFCLAUDE["Claude"]
-        OFFLUMO["Lumo"]
         OFFCOPILOT["Copilot (GitHub)"]
         OFFMISTRAL["Mistral Vibe"]
-        OFFGROK ~~~ OFFCLAUDE ~~~ OFFLUMO ~~~ OFFCOPILOT ~~~ OFFMISTRAL
+        OFFGROK ~~~ OFFCLAUDE ~~~ OFFCOPILOT ~~~ OFFMISTRAL
     end
 
     subgraph APP["Frontend & agents"]
@@ -337,12 +333,9 @@ flowchart TB
     SANDBOX["Sandbox · Raspberry Pi 4<br/>per-agent sudo users"]
 
     %% Access channels
-    BROWSER --> OWU
-    CONDUIT --> OWU
-    SIGNALAPP -. "gateway" .-> HERMES
-    TSSH -. "SSH" .-> HERMES
-    HDASH -. "dashboard" .-> HERMES
-    CLAUDEAPP --> CLIAGENTS
+    OWUACCESS --> OWU
+    HERMESACCESS -. "gateway · SSH · dashboard" .-> HERMES
+    STDAPPS --> CLIAGENTS
     CODESRV --> APP
 
     %% Reduced connections (to keep layout clean)
@@ -371,12 +364,12 @@ flowchart TB
     classDef backing fill:#868E96,color:#fff,stroke:#495057
     classDef standard fill:#9775FA,color:#fff,stroke:#7048E8
 
-    class BROWSER,CONDUIT,SIGNALAPP,TSSH,CLAUDEAPP,CODESRV,HDASH channels
+    class OWUACCESS,HERMESACCESS,STDAPPS,CODESRV channels
     class OWU frontend
     class HERMES,CLIAGENTS agent
     class JUNGLE_GW mcp
     class MCPO_GW mcpremote
     class LMSPC,LMSHUB,XAI,CLAUDE,NOUSPORTAL,MISC provider
     class HONCHO,NOTIONKB,POSTGRES,REDIS,TTS,SANDBOX backing
-    class OFFGROK,OFFCLAUDE,OFFLUMO,OFFCOPILOT,OFFMISTRAL standard
+    class OFFGROK,OFFCLAUDE,OFFCOPILOT,OFFMISTRAL standard
 ```
