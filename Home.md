@@ -275,10 +275,11 @@ The diagram below is generated from the actual live service/port state on the bo
 flowchart TB
     subgraph CHANNELS["Channels"]
         direction LR
-        OWUACCESS(["Open WebUI<br/>Browser · Conduit (Android)"])
-        HERMESACCESS(["Hermes<br/>Signal · Tailscale SSH · Dashboard (Nous auth)"])
-        STDAPPS(["Official standard chatbot apps"])
-        CODESRV(["code-server<br/>remote IDE via Tailscale"])
+        CONDUIT(["Conduit · Android"])
+        HERMESDESK(["Hermes · desktop app"])
+        SIGNAL(["Signal"])
+        OFFICIALAPPS(["Official Android apps"])
+        VSCODE(["VS Code · via Tailscale"])
     end
 
     subgraph APP["Frontend & agents"]
@@ -286,6 +287,9 @@ flowchart TB
         OWU["Open WebUI"]
         HERMES["Hermes · orchestration / management<br/>sessions · routing · cron store"]
         CLIAGENTS["CLI agents<br/>Claude Code · Grok · Copilot · vibe"]
+        OWU <--> HERMES
+        HERMES <--> CLIAGENTS
+        CLIAGENTS -. "can control" .-> OWU
     end
 
     subgraph MCPL["MCP tool layer"]
@@ -299,17 +303,18 @@ flowchart TB
         direction TB
         LMSPC["gaming PC · LM Studio · large"]
         LMSHUB["ai-hub · llama.cpp (llmster) · small"]
+        LMSNAS["NAS · Intel N100 iGPU · llama.cpp · small"]
         XAI["xAI Grok · cloud"]
         CLAUDE["Claude API · cloud"]
         NOUSPORTAL["Nous Portal · cloud"]
         MISC["Mistral, Ollama cloud & any other API key :p"]
-        LMSPC ~~~ LMSHUB ~~~ XAI ~~~ CLAUDE ~~~ NOUSPORTAL ~~~ MISC
+        LMSPC ~~~ LMSHUB ~~~ LMSNAS ~~~ XAI ~~~ CLAUDE ~~~ NOUSPORTAL ~~~ MISC
     end
 
     subgraph SHARED["Shared memory & knowledge"]
         direction TB
         HONCHO["Honcho · managed cloud memory"]
-        NOTIONKB["Notion · knowledgebase"]
+        NOTIONKB["Notion · knowledgebase (+ pgvector, planned)"]
         HONCHO ~~~ NOTIONKB
     end
 
@@ -324,10 +329,11 @@ flowchart TB
     SANDBOX["Sandbox · Raspberry Pi 4<br/>per-agent sudo users"]
 
     %% Access channels
-    OWUACCESS --> OWU
-    HERMESACCESS -. "gateway · SSH · dashboard" .-> HERMES
-    STDAPPS --> CLIAGENTS
-    CODESRV --> APP
+    CONDUIT --> OWU
+    HERMESDESK --> HERMES
+    SIGNAL -. "gateway" .-> HERMES
+    OFFICIALAPPS --> CLIAGENTS
+    VSCODE -. "SSH" .-> CLIAGENTS
 
     %% Reduced connections (to keep layout clean)
     OWU --> MCPL
@@ -354,11 +360,11 @@ flowchart TB
     classDef provider fill:#7048E8,color:#fff,stroke:#5F3DC4
     classDef backing fill:#868E96,color:#fff,stroke:#495057
 
-    class OWUACCESS,HERMESACCESS,STDAPPS,CODESRV channels
+    class CONDUIT,HERMESDESK,SIGNAL,OFFICIALAPPS,VSCODE channels
     class OWU frontend
     class HERMES,CLIAGENTS agent
     class JUNGLE_GW mcp
     class MCPO_GW mcpremote
-    class LMSPC,LMSHUB,XAI,CLAUDE,NOUSPORTAL,MISC provider
+    class LMSPC,LMSHUB,LMSNAS,XAI,CLAUDE,NOUSPORTAL,MISC provider
     class HONCHO,NOTIONKB,POSTGRES,REDIS,TTS,SANDBOX backing
 ```
