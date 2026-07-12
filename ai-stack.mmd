@@ -75,17 +75,17 @@ flowchart TB
     OWU --> MCPL
     HERMES --> MCPL
     CLIAGENTS --> PROVIDERS
+    APP -. "memory · KB" .-> SHARED
 
     OWU --> OWUBACK
 
     HERMES --> SANDBOX
     CLIAGENTS --> SANDBOX
 
-    %% Vertical flow
-    APP ~~~ MCPL
-    MCPL ~~~ PROVIDERS
-    PROVIDERS ~~~ SHARED
-    SHARED ~~~ OWUBACK
+    %% Layout: middle band side by side, sandbox below
+    MCPL ~~~ SANDBOX
+    PROVIDERS ~~~ SANDBOX
+    SHARED ~~~ SANDBOX
     OWUBACK ~~~ SANDBOX
 
     classDef channels fill:#E64980,color:#fff,stroke:#A61E4D
