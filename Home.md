@@ -307,13 +307,12 @@ flowchart TB
     subgraph PROVIDERS["Model providers"]
         direction TB
         LMSPC["gaming PC · LM Studio · large"]
-        LMSHUB["ai-hub · llama.cpp (llmster) · small"]
         LMSNAS["NAS · Intel N100 iGPU · llama.cpp · small"]
         XAI["xAI Grok · cloud"]
         CLAUDE["Claude API · cloud"]
         NOUSPORTAL["Nous Portal · cloud"]
         MISC["Mistral, Ollama cloud & any other API key :p"]
-        LMSPC ~~~ LMSHUB ~~~ LMSNAS ~~~ XAI ~~~ CLAUDE ~~~ NOUSPORTAL ~~~ MISC
+        LMSPC ~~~ LMSNAS ~~~ XAI ~~~ CLAUDE ~~~ NOUSPORTAL ~~~ MISC
     end
 
     subgraph SHARED["Shared memory & knowledge"]
@@ -327,8 +326,7 @@ flowchart TB
         direction TB
         POSTGRES["PostgreSQL<br/>messages · users · config"]
         REDIS["Redis · cache/RAG"]
-        TTS["Piper TTS"]
-        POSTGRES ~~~ REDIS ~~~ TTS
+        POSTGRES ~~~ REDIS
     end
 
     SANDBOX["Sandbox · Raspberry Pi 4<br/>per-agent sudo users"]
