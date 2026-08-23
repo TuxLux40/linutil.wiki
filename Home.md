@@ -368,6 +368,6 @@ flowchart TB
     class HERMES,CLIAGENTS agent
     class JUNGLE_GW mcp
     class MCPO_GW mcpremote
-    class LMSPC,LMSHUB,LMSNAS,XAI,CLAUDE,NOUSPORTAL,MISC provider
+    class LMSPC,LMSNAS,XAI,CLAUDE,NOUSPORTAL,MISC provider
     class HONCHO,NOTIONKB,POSTGRES,REDIS,TTS,SANDBOX backing
 ```
