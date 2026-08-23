@@ -218,7 +218,7 @@ This is a list of services I host at the moment:
 | ❌ | **Koillection** | 📦 | Collection management tool (currently stopped) | PVE1 | — |
 | ✅ | **LinkStack** | 📦 | Personal link-in-bio hub | PVE2 | 🔒 |
 | ✅ | **LLDAP** | 📦 | Lightweight LDAP server for centralized user management.<br />Not really in use yet. | PVE2 | 🔒 |
-| ✅ | **LM Studio** | 💻 | Local LLM inference, OpenAI-compatible API server. Headless systemd service on the gaming PC (shared model/config storage across both CachyOS installs), plus a small always-on model on ai-hub via the official llmster daemon. | PC + ai-hub | 🔒 |
+| ✅ | **LM Studio** | 💻 | Local LLM inference, OpenAI-compatible API server. Headless systemd service on the gaming PC (shared model/config storage across both CachyOS installs). Small titles model is NAS llama.cpp only — llama.cpp / llmster / Piper on ai-hub are off. | PC + NAS | 🔒 |
 | ✅ | **Mail Server** | 📦 | Mail server for local mail handling. | PVE1 | 🔒 |
 | ✅ | **MariaDB** | 📦 | Relational database server | PVE2 | 🔒 |
 | ✅ | **Mini QR** | 📦 | QR code generator | PVE1 | 🔒 |
