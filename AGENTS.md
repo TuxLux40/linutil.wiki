@@ -16,10 +16,15 @@ Purpose: Help AI coding agents make clean, minimal edits in this markdown-only w
 
 ## Directory Intent
 
-- `Troubleshooting_guides/`: problem -> diagnosis -> fix guides.
 - `repo_docs/`: stable reference docs for repo/workflow conventions.
 - `misc/`: curated lists and miscellaneous references.
 - `Home.md`: top-level hub and index.
+
+Note: `Troubleshooting_guides/` was removed 2026-08-26 — all 20 guides
+migrated to the Notion AI Knowledgebase (Note database, page
+`873e47a7-c6fe-8256-a6fe-017e2c1eff07`). Do not recreate this directory;
+new problem -> diagnosis -> fix guides go to the Notion KB instead (see
+`notion-kb-sync` skill), not this wiki.
 
 ## File Naming
 
@@ -33,17 +38,6 @@ Purpose: Help AI coding agents make clean, minimal edits in this markdown-only w
 - Explain command intent briefly, not just command text.
 - Keep steps actionable and verifiable.
 
-## Troubleshooting Page Pattern
-
-Use this lightweight shape when adding a new fix guide:
-
-1. Scope / affected systems
-2. Symptoms
-3. Diagnosis checks
-4. Fix steps
-5. Verification
-6. References / related docs
-
 ## Link, Do Not Duplicate
 
 Prefer linking to existing docs over copying large sections:
@@ -52,8 +46,6 @@ Prefer linking to existing docs over copying large sections:
 - [Dotfile-management](repo_docs/Dotfile-management.md)
 - [KDE-shortcuts](repo_docs/KDE-shortcuts.md)
 - [tui-favorites](misc/tui-favorites.md)
-- [KDE-Icon-Theme-Mapping](Troubleshooting_guides/KDE-Icon-Theme-Mapping.md)
-- [Borg-backup](Troubleshooting_guides/backup/Borg-backup.md)
 
 ## Navigation Updates
 
