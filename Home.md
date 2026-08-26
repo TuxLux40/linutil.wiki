@@ -271,9 +271,9 @@ This is a list of services I host at the moment:
 
 # AI Stack
 
-The AI stack lives on one LXC on PVE2, with a shared code-execution sandbox offloaded to the Raspberry Pi 4. Open WebUI is the front door — reached via browser or the [Conduit Android app](https://play.google.com/store/apps/details?id=app.cogwheel.conduit). Hermes sits behind it, reachable over Signal (gateway/delivery channel), Tailscale SSH and its own dashboard (Nous Portal auth). The CLI agents (Claude Code, Grok, Copilot, vibe) are driven from the Claude Android app and from code-server — a browser IDE I reach over Tailscale from the laptop when away.
+The AI stack lives on one LXC on PVE2 (`ai-hub`), with a shared code-execution sandbox offloaded to the Raspberry Pi 4. Open WebUI is the front door — reached via browser or the [Conduit Android app](https://play.google.com/store/apps/details?id=app.cogwheel.conduit). Hermes sits behind it, reachable over Signal (gateway/delivery channel), Tailscale SSH and its own dashboard (Nous Portal auth). The same box now also exposes MCPJungle on `:8081` and MemPalace on `:8082`, so the shared-memory side is no longer just Honcho. The CLI agents (Claude Code, Grok, Copilot, vibe) are driven from the Claude Android app and from code-server — a browser IDE I reach over Tailscale from the laptop when away.
 
-Open WebUI keeps its messages, users and config in a PostgreSQL container on Proxmox and uses Redis for cache/RAG. Two stores are shared across Open WebUI, Hermes and the CLI agents: the Notion knowledgebase (retrieval/RAG; a pgvector store is planned but not yet configured) and Honcho (managed-cloud long-term memory). Code execution runs in a shared sandbox on the Raspberry Pi 4, with a separate sudo user per agent.
+Open WebUI keeps its messages, users and config in a PostgreSQL container on Proxmox and uses Redis for cache/RAG. The shared stores across Open WebUI, Hermes and the CLI agents are the Notion knowledgebase (retrieval/RAG), Honcho (managed-cloud long-term memory), and MemPalace on ai-hub (pgvector-backed shared memory on `:8082`). Code execution runs in a shared sandbox on the Raspberry Pi 4, with a separate sudo user per agent.
 
 The diagram below is generated from the actual live service/port state on the box, not from what I remember configuring, so it stays accurate and up to date.
 
@@ -300,7 +300,7 @@ flowchart TB
 
     subgraph MCPL["MCP tool layer"]
         direction TB
-        JUNGLE_GW["MCPJungle gateway · self-hosted MCPs<br/>baikal · dbhub · homarr · homebox<br/>karakeep · patchmon · portainer · protonmail<br/>proxmox · reactive-resume · sure"]
+        JUNGLE_GW["MCPJungle gateway · :8081 · self-hosted MCPs<br/>baikal · dbhub · homarr · homebox<br/>karakeep · patchmon · portainer · protonmail<br/>proxmox · reactive-resume · sure"]
         MCPO_GW["mcpo bridge · remote MCPs<br/>tavily · firecrawl · notion · sequential-thinking"]
         JUNGLE_GW ~~~ MCPO_GW
     end
@@ -319,8 +319,9 @@ flowchart TB
     subgraph SHARED["Shared memory & knowledge"]
         direction TB
         HONCHO["Honcho · managed cloud memory"]
-        NOTIONKB["Notion · knowledgebase (+ pgvector, planned)"]
-        HONCHO ~~~ NOTIONKB
+        NOTIONKB["Notion · knowledgebase<br/>retrieval / RAG"]
+        MEMPALACE["MemPalace · shared memory<br/>pgvector-backed · :8082"]
+        HONCHO ~~~ NOTIONKB ~~~ MEMPALACE
     end
 
     subgraph OWUBACK["Open WebUI services"]
@@ -370,5 +371,5 @@ flowchart TB
     class JUNGLE_GW mcp
     class MCPO_GW mcpremote
     class LMSPC,LMSNAS,XAI,CLAUDE,NOUSPORTAL,MISC provider
-    class HONCHO,NOTIONKB,POSTGRES,REDIS,TTS,SANDBOX backing
+    class HONCHO,NOTIONKB,MEMPALACE,POSTGRES,REDIS,TTS,SANDBOX backing
 ```
