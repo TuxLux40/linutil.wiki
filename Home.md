@@ -89,25 +89,25 @@ Lenovo ThinkPad T570 — Intel i7-7600U, 16 GB RAM, 512 GB NVMe, running CachyOS
 
 # Smartphone
 
-Pixel 8 with GrapheneOS.
+Pixel 8 with [GrapheneOS](https://grapheneos.org/).
 
 # Tablet
 
-Pixel Tablet with GrapheneOS. Tried to use it as a laptop replacement. Not really useful for that, since it's media tablet with limited RAM and GrapheneOS and smart launcher seem to eat a lot of RAM.
+Pixel Tablet with [GrapheneOS](https://grapheneos.org/). Tried to use it as a laptop replacement. Not really useful for that, since it's a media tablet with limited RAM. Also [GrapheneOS](https://grapheneos.org/) and smart launcher seem to eat a lot of RAM.
 
 # Router
 
-FRITZ!Box 7590 AX v2 from my ISP. Will upgrade to one with OpenWRT support once I can afford it.
+FRITZ!Box 7590 AX v2 from my ISP. Will upgrade to one with *OpenWRT* support once I can afford it.
 
 ## Network Topology
 
-Public traffic enters through **Cloudflare** — my first security layer: all three of my domains are proxied, with a wildcard certificate covering every domain and subdomain, so exposing a new service means adding a single proxy host in **Zoraxy** (the second layer), never touching Cloudflare. Both edges are hardened: Cloudflare runs its WAF, Bot Fight Mode and crawler/geo blocking; Zoraxy adds exploit filtering, search-engine de-indexing and the same country blocks. The router resolves through filtered DNS (`family.dns.mullvad.net` and `family.cloudflare-dns.com`), and that filtering follows across the Tailscale tailnet too. Dynamic DNS keeps the public records current — the NAS updates one domain, the Zoraxy container another — and the NAS is also reachable through Cloudflare directly for its mobile app and file sharing.
+Public traffic enters through **Cloudflare** — the first security layer: all three of my domains are proxied, with a wildcard certificate covering every domain and subdomain, so exposing a new service means adding a single proxy host in **Zoraxy** (the second layer), never touching Cloudflare. Both edges are hardened: Cloudflare runs its WAF, Bot Fight Mode and crawler/geo blocking; Zoraxy adds exploit filtering, search-engine de-indexing and the same country blocks. The router resolves through filtered DNS (`family.dns.mullvad.net` and `family.cloudflare-dns.com`), and that filtering follows across the Tailscale tailnet too. Dynamic DNS keeps the public records current — the NAS updates one domain, the Zoraxy container another — and the NAS is also reachable through Cloudflare directly for its mobile app and file sharing.
 
-Behind the FRITZ!Box, the two Proxmox nodes carry almost everything in the [hosted services](#hosted-services) table below — PVE1 (ThinkCentre M630e) leans toward data/infra and utility LXCs (including a ProtonMail bridge that doubles as a mail archive), PVE2 (ThinkCentre M715q) toward databases and user-facing apps (Open WebUI, Gitea, Reactive Resume) — while the NAS handles media, container management (Portainer across three environments) and always-on storage-adjacent services. The Raspberry Pi 4 runs distributed protein folding (Folding@home) and doubles as a sandbox for the ai-hub agents.
+Behind the FRITZ!Box, the two Proxmox nodes carry almost everything in the [hosted services](#hosted-services) table below — PVE1 (ThinkCentre M630e) leans toward data/infra and utility LXCs (including a *ProtonMail* bridge that doubles as a mail archive), PVE2 (ThinkCentre M715q) toward databases and user-facing apps (Open WebUI, Gitea, Reactive Resume) — while the NAS handles media, container management (*Portainer* across three environments) and always-on storage-adjacent services. The *Raspberry Pi 4* runs distributed protein folding (Folding@home) and doubles as a sandbox for the ai-hub agents.
 
-No open ports: the gaming PC and laptop reach in over a **Tailscale** overlay (MagicDNS) and the servers themselves are all on the tailnet as well. The android devices use **ProtonVPN** instead, reaching public services through the Cloudflare path like any outside client. Wired hosts (PC, both Proxmox nodes, NAS) sit on Ethernet; the laptop, Pi and phones are on WiFi.
+No open ports: the gaming PC and laptop reach in over a **Tailscale** overlay (MagicDNS) and the servers themselves are all on the tailnet as well. The android devices use **ProtonVPN** instead, reaching public services through the Cloudflare path like any outside client. Wired hosts (PC, both *Proxmox* nodes, NAS) sit on Ethernet; the laptop, Pi and phones are on WiFi.
 
-Mapped with [Scanopy](https://scanopy.net) through a weekly scheduled scan, keeping this diagram up-to-date.
+Mapped with [Scanopy](https://scanopy.net) through a weekly scheduled scan and a *Hermes* cronjob, keeping this diagram up-to-date.
 
 ```mermaid
 flowchart TB
