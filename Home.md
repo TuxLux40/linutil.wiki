@@ -103,7 +103,7 @@ FRITZ!Box 7590 AX v2 from my ISP. Will upgrade to one with *OpenWRT* support onc
 
 Public traffic enters through **Cloudflare** — the first security layer: all three of my domains are proxied, with a wildcard certificate covering every domain and subdomain, so exposing a new service means adding a single proxy host in **Zoraxy** (the second layer), never touching Cloudflare. Both edges are hardened: Cloudflare runs its WAF, Bot Fight Mode and crawler/geo blocking; Zoraxy adds exploit filtering, search-engine de-indexing and the same country blocks. The router resolves through filtered DNS (`family.dns.mullvad.net` and `family.cloudflare-dns.com`), and that filtering follows across the Tailscale tailnet too. Dynamic DNS keeps the public records current — the NAS updates one domain, the Zoraxy container another — and the NAS is also reachable through Cloudflare directly for its mobile app and file sharing.
 
-Behind the FRITZ!Box, the two Proxmox nodes carry almost everything in the [hosted services](#hosted-services) table below — PVE1 (ThinkCentre M630e) leans toward data/infra and utility LXCs (including a *ProtonMail* bridge that doubles as a mail archive), PVE2 (ThinkCentre M715q) toward databases and user-facing apps (Open WebUI, Gitea, Reactive Resume) — while the NAS handles media, container management (*Portainer* across three environments) and always-on storage-adjacent services. The *Raspberry Pi 4* runs distributed protein folding (Folding@home) and doubles as a sandbox for the ai-hub agents.
+Behind the FRITZ!Box, the two Proxmox nodes carry almost everything in the [hosted services](#hosted-services) table below — PVE1 (ThinkCentre M630e) leans toward data/infra and utility LXCs (Gitea, Homebox, PatchMon, a *ProtonMail* bridge that doubles as a mail archive), PVE2 (ThinkCentre M715q) toward databases and user-facing apps (ai-hub / Open WebUI, Auth, Reactive Resume, Databasus) — while the NAS handles media, container management (*Portainer* across three environments) and always-on storage-adjacent services. The *Raspberry Pi 4* runs distributed protein folding (Folding@home) and doubles as a sandbox for the ai-hub agents.
 
 No open ports: the gaming PC and laptop reach in over a **Tailscale** overlay (MagicDNS) and the servers themselves are all on the tailnet as well. The android devices use **ProtonVPN** instead, reaching public services through the Cloudflare path like any outside client. Wired hosts (PC, both *Proxmox* nodes, NAS) sit on Ethernet; the laptop, Pi and phones are on WiFi.
 
@@ -123,16 +123,16 @@ flowchart TB
     ZORAXY["Zoraxy — Security Layer 2<br/>single TLS entry · wildcard certs<br/>blocks exploits · crawlers · geo"]
 
     subgraph PVE1G["PVE1 · ThinkCentre M630e · Ethernet"]
-        PVE1APPS["Homebox · PatchMon · Pi.Alert<br/>iVentoy PXE · Domain Monitor · Speedtest Tracker<br/>ProtonMail Bridge + mail archive"]
+        PVE1APPS["Homebox · PatchMon · Pi.Alert · Gitea<br/>iVentoy PXE · Domain Monitor · Speedtest Tracker<br/>ProtonMail Bridge + mail archive"]
     end
 
     subgraph PVE2G["PVE2 · ThinkCentre M715q · Ethernet"]
-        PVE2APPS["ai-hub · LLDAP · OAuth2 Proxy · Gitea<br/>Open WebUI · PostgreSQL · MariaDB<br/>MongoDB · Zabbix · Scanopy · Reactive Resume"]
+        PVE2APPS["ai-hub · Auth · Open WebUI · PostgreSQL · MariaDB<br/>MongoDB · Scanopy · Reactive Resume · Databasus"]
         WINVM["Windows Server 2022 VM"]
     end
 
     subgraph NASG["NAS · Ugreen DXP2800 · Ethernet"]
-        NASAPPS["Jellyfin · Portainer (3 envs)<br/>Home Assistant · Databasus<br/>Proxmox QDevice"]
+        NASAPPS["Jellyfin · Portainer (3 envs)<br/>Home Assistant · Proxmox QDevice"]
     end
 
     subgraph RASPI["Raspberry Pi 4 · WiFi"]
@@ -273,9 +273,9 @@ This is a list of services I host at the moment:
 
 # AI Stack
 
-The AI stack lives on one LXC on PVE2 (`ai-hub`), with a shared code-execution sandbox offloaded to the Raspberry Pi 4. Open WebUI is the front door — reached via browser or the [Conduit Android app](https://play.google.com/store/apps/details?id=app.cogwheel.conduit). Hermes sits behind it, reachable over Signal (gateway/delivery channel), Tailscale SSH and its own dashboard (Nous Portal auth). The same box now also exposes MCPJungle on `:8081` and MemPalace on `:8082`, so the shared-memory side is no longer just Honcho. The CLI agents (Claude Code, Grok, Copilot, vibe) are driven from the Claude Android app and from code-server — a browser IDE I reach over Tailscale from the laptop when away.
+The AI stack lives on one LXC on PVE2 (`ai-hub`), with a shared code-execution sandbox offloaded to the Raspberry Pi 4. Open WebUI is the front door — reached via browser or the [Conduit Android app](https://play.google.com/store/apps/details?id=app.cogwheel.conduit). Hermes sits behind it, reachable over Signal (gateway/delivery channel), Tailscale SSH and its own dashboard (Nous Portal auth). The same box exposes MCPJungle on `:8081` as the main MCP registry, plus an mcpo OpenAPI bridge for remote tools. MemPalace remains the local pgvector-backed shared-memory option beside Honcho. The CLI agents (Claude Code, Grok, Copilot, vibe) are driven from the Claude Android app and from code-server — a browser IDE I reach over Tailscale from the laptop when away.
 
-Open WebUI keeps its messages, users and config in a PostgreSQL container on Proxmox and uses Redis for cache/RAG. The shared stores across Open WebUI, Hermes and the CLI agents are the Notion knowledgebase (retrieval/RAG), Honcho (managed-cloud long-term memory), and MemPalace on ai-hub (pgvector-backed shared memory on `:8082`). Code execution runs in a shared sandbox on the Raspberry Pi 4, with a separate sudo user per agent.
+Open WebUI keeps its messages, users and config in a PostgreSQL container on Proxmox and uses Redis for cache/RAG. The shared stores across Open WebUI, Hermes and the CLI agents are the Notion knowledgebase (retrieval/RAG), Honcho (managed-cloud long-term memory), and MemPalace on ai-hub (pgvector-backed shared memory). Code execution runs in a shared sandbox on the Raspberry Pi 4, with a separate sudo user per agent.
 
 The diagram below is generated from the actual live service/port state on the box, not from what I remember configuring, so it stays accurate and up to date.
 
@@ -302,8 +302,8 @@ flowchart TB
 
     subgraph MCPL["MCP tool layer"]
         direction TB
-        JUNGLE_GW["MCPJungle gateway · :8081 · self-hosted MCPs<br/>baikal · dbhub · homarr · homebox<br/>karakeep · patchmon · portainer · protonmail<br/>proxmox · reactive-resume · sure"]
-        MCPO_GW["mcpo bridge · remote MCPs<br/>tavily · firecrawl · notion · sequential-thinking"]
+        JUNGLE_GW["MCPJungle gateway · :8081 · self-hosted MCPs<br/>proxmox · portainer · homebox · karakeep<br/>protonmail · sure · dbhub · homarr · scanopy<br/>searxng · firecrawl · nextcloud · honcho-memory"]
+        MCPO_GW["mcpo bridge · remote MCPs<br/>tavily · firecrawl · notion · sequential-thinking<br/>portainer · mempalace"]
         JUNGLE_GW ~~~ MCPO_GW
     end
 
@@ -322,7 +322,7 @@ flowchart TB
         direction TB
         HONCHO["Honcho · managed cloud memory"]
         NOTIONKB["Notion · knowledgebase<br/>retrieval / RAG"]
-        MEMPALACE["MemPalace · shared memory<br/>pgvector-backed · :8082"]
+        MEMPALACE["MemPalace · shared memory<br/>pgvector-backed"]
         HONCHO ~~~ NOTIONKB ~~~ MEMPALACE
     end
 
