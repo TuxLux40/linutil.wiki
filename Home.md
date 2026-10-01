@@ -274,7 +274,7 @@ This is a list of services I host at the moment:
 
 # AI Stack
 
-The AI stack lives on one LXC on PVE2 (`ai-hub`), with a shared code-execution sandbox offloaded to the Raspberry Pi 4. Open WebUI is the front door — reached via browser or the [Conduit Android app](https://play.google.com/store/apps/details?id=app.cogwheel.conduit). Hermes sits behind it, reachable over Signal (gateway/delivery channel), Tailscale SSH and its own dashboard (Nous Portal auth). The same box exposes MCPJungle on `:8081` as the main MCP registry (homelab tools plus MemPalace), and mcpo as the OpenAPI bridge for remote/cloud MCPs. MemPalace remains the local pgvector-backed shared-memory option beside Honcho. The CLI agents (Claude Code, Grok, Copilot, vibe) are driven from the Claude Android app and from code-server — a browser IDE I reach over Tailscale from the laptop when away.
+The AI stack lives on one LXC on PVE2 (`ai-hub`), with a shared code-execution sandbox offloaded to the Raspberry Pi 4. Open WebUI is the front door — reached via browser or the [Conduit Android app](https://play.google.com/store/apps/details?id=app.cogwheel.conduit). Hermes sits behind it, reachable over Signal (gateway/delivery channel), Tailscale SSH and its own dashboard (Nous Portal auth). The same box exposes MCPJungle on `:8081` as the main MCP registry (homelab tools, Nextcloud CalDAV/CardDAV, SimpleLogin, Cloudflare docs, plus MemPalace), and mcpo as the OpenAPI bridge for remote/cloud MCPs. MemPalace remains the local pgvector-backed shared-memory option beside Honcho. The CLI agents (Claude Code, Grok, Copilot, vibe) are driven from the Claude Android app and from code-server — a browser IDE I reach over Tailscale from the laptop when away.
 
 Open WebUI keeps its messages, users and config in a PostgreSQL container on Proxmox and uses Redis for cache/RAG. The shared stores across Open WebUI, Hermes and the CLI agents are the Notion knowledgebase (retrieval/RAG), Honcho (managed-cloud long-term memory), and MemPalace on ai-hub (pgvector-backed shared memory). Code execution runs in a shared sandbox on the Raspberry Pi 4, with a separate sudo user per agent.
 
@@ -303,7 +303,7 @@ flowchart TB
 
     subgraph MCPL["MCP tool layer"]
         direction TB
-        JUNGLE_GW["MCPJungle gateway · :8081 · self-hosted MCPs<br/>proxmox · portainer · homebox · karakeep · protonmail<br/>sure · dbhub · homarr · scanopy · searxng · firecrawl<br/>nextcloud · honcho-memory · mempalace · patchmon · hister · reactive-resume"]
+        JUNGLE_GW["MCPJungle gateway · :8081 · self-hosted MCPs<br/>proxmox · portainer · homebox · karakeep · protonmail<br/>sure · dbhub · homarr · scanopy · searxng · firecrawl<br/>nextcloud_calendar · nextcloud_contacts · honcho-memory · mempalace<br/>hister · reactive-resume · simplelogin · cloudflare-docs"]
         MCPO_GW["mcpo bridge · remote MCPs<br/>tavily · firecrawl · notion · sequential-thinking<br/>portainer · mempalace · scanopy"]
         JUNGLE_GW ~~~ MCPO_GW
     end
