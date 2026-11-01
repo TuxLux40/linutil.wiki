@@ -83,10 +83,6 @@ Current role:
 - Storage backend for documents, photos, and media
 - Docker/LXC-adjacent services with backup integration into the wider homelab stack
 
-# Laptop
-
-Lenovo ThinkPad T570 — Intel i7-7600U, 16 GB RAM, 512 GB NVMe, running CachyOS (BORE+LTO kernel) with LUKS2 full-disk encryption and AppArmor.
-
 # Smartphone
 
 Pixel 8 with [GrapheneOS](https://grapheneos.org/).
@@ -140,7 +136,6 @@ flowchart TB
     end
 
     GAMINGPC["Gaming PC<br/>Ethernet · Tailscale"]
-    LAPTOP["ThinkPad T570<br/>WiFi · Tailscale"]
     PHONE["Pixel 8<br/>WiFi · ProtonVPN"]
     TABLET["Pixel Tablet<br/>WiFi · ProtonVPN"]
 
@@ -153,12 +148,10 @@ flowchart TB
 
     FRITZ --- RASPI
     FRITZ --- GAMINGPC
-    FRITZ --- LAPTOP
     FRITZ --- PHONE
     FRITZ --- TABLET
 
     PVE1G ~~~ GAMINGPC
-    PVE1G ~~~ LAPTOP
     PVE2G ~~~ PHONE
     PVE2G ~~~ TABLET
 
@@ -174,7 +167,7 @@ flowchart TB
     class CF cf
     class ZORAXY proxy
     class PVE1APPS,PVE2APPS,NASAPPS,PIROLE node
-    class GAMINGPC,LAPTOP,PHONE,TABLET remote
+    class GAMINGPC,PHONE,TABLET remote
     class WINVM vm
     class TSCALE ts
 ```

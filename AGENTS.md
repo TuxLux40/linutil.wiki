@@ -56,4 +56,4 @@ Prefer linking to existing docs over copying large sections:
 
 - Do not invent results from commands not run.
 - Avoid destructive recommendations unless user explicitly asks.
-- Keep hardware/distro specifics explicit when relevant (for example CachyOS, ThinkPad T570, Raspberry Pi).
+- Keep hardware/distro specifics explicit when relevant (for example CachyOS, Raspberry Pi).
