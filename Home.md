@@ -103,7 +103,7 @@ Behind the FRITZ!Box, the two Proxmox nodes carry almost everything in the [host
 
 No open ports: the gaming PC reaches in over a **Tailscale** overlay (MagicDNS) and the servers themselves are all on the tailnet as well. The android devices use **ProtonVPN** instead, reaching public services through the Cloudflare path like any outside client. Wired hosts (PC, both *Proxmox* nodes, NAS) sit on Ethernet; the Pi and phones are on WiFi.
 
-Mapped with [Scanopy](https://scanopy.net) through a weekly scheduled scan and a *Hermes* cronjob, keeping this diagram up-to-date.
+Mapped from [NetBox](https://net.deroliver.me/), the source of truth for homelab inventory (reconciled daily against Proxmox, FRITZ!Box and Tailscale), with a monthly *Hermes* cronjob to keep this diagram up-to-date.
 
 ```mermaid
 flowchart TB
@@ -123,7 +123,7 @@ flowchart TB
     end
 
     subgraph PVE2G["PVE2 · ThinkCentre M715q · Ethernet"]
-        PVE2APPS["ai-hub · Auth · Open WebUI · PostgreSQL · MariaDB<br/>MongoDB · Scanopy · Reactive Resume · Databasus"]
+        PVE2APPS["ai-hub · Auth · Open WebUI · PostgreSQL · MariaDB<br/>MongoDB · NetBox · Reactive Resume · Databasus"]
         WINVM["Windows Server 2022 VM"]
     end
 
@@ -231,6 +231,7 @@ The chaotic filing system in this app is much more effective than rigid hierarch
 | ✅ | **MariaDB** | 📦 | Relational database server | PVE2 | 🔒 |
 | ✅ | **Mini QR** | 📦 | QR code generator | PVE1 | 🔒 |
 | ✅ | **MongoDB** | 📦 | Document database | PVE2 | 🔒 |
+| ✅ | **NetBox** | 📦 | Source of truth for homelab inventory (reconciled daily against Proxmox, FRITZ!Box and Tailscale) | PVE2 | 🌐 |
 | ✅ | **OmniTools** | 📦 | Collection of self-hosted web utilities | PVE2 | 🔒 |
 | ✅ | **Open WebUI** | 📦 | AI chat interface with local and remote LLMs. | PVE2 | 🌐 |
 | ✅ | **Orb** | 📦 | Self-hosted Orb LXC service | PVE1 | 🔒 |
@@ -242,7 +243,6 @@ My main DB I point every compatible app to. | PVE2 | 🔒 |
 | ✅ | **Proxmox QDevice** | 🐳 | Quorum device for the Proxmox cluster | NAS | 🔒 |
 | ✅ | **PVE Scripts Local** | 📦 | Community-scripts local development/testing environment. LOVE that thing! | PVE2 | 🔒 |
 | ✅ | **Reactive Resume** | 📦 | Open-source resume builder | PVE2 | 🌐 |
-| ✅ | **Scanopy** | 📦 | Network discovery and inventory daemon | PVE2 | 🔒 |
 | ✅ | **Search** | 📦 | SearXNG metasearch engine. | PVE1 | 🔒 |
 | ✅ | **SnowShare** | 📦 | File, text and link sharing service.
 I use it for file requests since Ugreens solution doesn't allow for no-expiration of file request links. | PVE2 | 🔒 |
@@ -309,8 +309,8 @@ flowchart TB
 
     subgraph MCPL["MCP tool layer"]
         direction TB
-        JUNGLE_GW["MCPJungle gateway · :8081 · self-hosted MCPs<br/>proxmox · portainer · homebox · karakeep · protonmail<br/>sure · dbhub · homarr · scanopy · searxng · firecrawl<br/>nextcloud_calendar · nextcloud_contacts · honcho-memory · mempalace<br/>hister · reactive-resume · simplelogin · cloudflare-docs"]
-        MCPO_GW["mcpo bridge · remote MCPs<br/>tavily · firecrawl · notion · sequential-thinking<br/>portainer · mempalace · scanopy"]
+        JUNGLE_GW["MCPJungle gateway · :8081 · self-hosted MCPs<br/>proxmox · portainer · homebox · karakeep · protonmail<br/>sure · dbhub · homarr · searxng · firecrawl<br/>nextcloud_calendar · nextcloud_contacts · honcho-memory · mempalace<br/>hister · reactive-resume · simplelogin · cloudflare-docs"]
+        MCPO_GW["mcpo bridge · remote MCPs<br/>tavily · firecrawl · notion · sequential-thinking<br/>portainer · mempalace"]
         JUNGLE_GW ~~~ MCPO_GW
     end
 
